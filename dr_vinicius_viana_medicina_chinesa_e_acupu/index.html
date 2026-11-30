@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Vinicius Viana · Medicina Chinesa e Acupuntura em Lagoa Santa</title>
+  <meta name="description" content="Tratamentos especializados para dores crônicas e equilíbrio emocional com Medicina Chinesa, Acupuntura e Exame Ryodoraku em Lagoa Santa - MG. Dr. Vinicius Viana (CRF-MG 21.786)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #142232;
+      --navy-deep: #0E1824;
+      --navy-card: #1B2D42;
+      --teal: #0F9D90;
+      --teal-bright: #14B8A6;
+      --teal-soft: #E6F7F5;
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --ink: #162333;
+      --muted: #526273;
+      --border: #DCE3EA;
+      --wa: #15803D;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 76px;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+
+    /* Mobile-First Top Bar */
+    .topbar {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 11.5px;
+      text-align: center;
+      padding: 7px 14px;
+      letter-spacing: 0.02em;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      min-width: 0;
+    }
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: #fff;
+      font-family: 'Instrument Serif', serif;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+    .brand-txt strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .brand-txt span {
+      display: block;
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: none; gap: 22px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color 0.18s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Hero - Mobile First */
+    .hero {
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 62%, #0C4F4B 100%);
+      color: #fff;
+      padding: 28px 0 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(20, 184, 166, 0.42);
+      color: #7CECE0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 30px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: #5EEAD4;
+      font-size: 34px;
+    }
+    .hero-sub {
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 18px;
+    }
+    .cred-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+      font-size: 12.5px;
+    }
+    .cred-bar strong { display: block; color: #fff; font-size: 13.5px; }
+    .cred-bar span { color: #8DEEE4; font-weight: 600; }
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      min-height: 46px;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #10B981, var(--teal)); color: #fff; box-shadow: 0 10px 24px rgba(15, 157, 144, 0.34); }
+    .btn-outline-light { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+    .hero-carousel {
+      position: relative;
+      width: 100%;
+      height: 360px;
+    }
+    .hero-carousel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 55% 18%;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      display: block;
+    }
+    .hero-carousel img.active { opacity: 1; }
+    .hero-dots {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .hero-dot.active { width: 22px; background: #5EEAD4; }
+    .hero-badge-card {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(14, 24, 36, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(94, 234, 212, 0.32);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-badge-card strong { font-size: 13px; color: #fff; display: block; }
+    .hero-badge-card span { font-size: 11.5px; color: #99F6E4; }
+    .rating-chip {
+      background: #0F9D90;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .sec { padding: 24px 0; }
+    .sec-alt { background: linear-gradient(135deg, #E8FAF7, #F4FBF9); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-navy { background: linear-gradient(155deg, var(--navy-deep), var(--navy)); color: #fff; }
+    .tech-card-clean { position: relative; overflow: hidden; background: linear-gradient(145deg, var(--navy), #163047); background-size: cover; background-position: center 20%; color: #fff; border-radius: 16px; padding: 18px 16px; border: 1px solid rgba(94, 234, 212, 0.28); box-shadow: 0 6px 18px rgba(14, 24, 36, 0.14); min-height: 120px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .tech-card-clean::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 24, 36, 0.58) 0%, rgba(14, 24, 36, 0.88) 100%); z-index: 0; }
+    .tech-card-clean > * { position: relative; z-index: 1; }
+    .tech-card-clean strong { display: block; color: #5EEAD4; font-size: 15px; margin-bottom: 5px; }
+    .tech-card-clean p { font-size: 12.5px; color: rgba(255, 255, 255, 0.9); line-height: 1.45; }
+    .video-wrap { margin-top: 24px; background: var(--navy); border-radius: 20px; padding: 14px; border: 1px solid rgba(94, 234, 212, 0.25); box-shadow: 0 14px 32px rgba(14, 24, 36, 0.14); }
+    .video-wrap video { width: 100%; max-height: 460px; border-radius: 14px; display: block; background: #000; }
+    .video-cap { text-align: center; color: #CCFBF1; font-size: 12.5px; font-weight: 600; margin-top: 10px; }
+    .sec-head { margin-bottom: 14px; }
+    .sec-kicker {
+      display: inline-block;
+      color: var(--teal);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .sec-desc { font-size: 14px; color: var(--muted); }
+
+    /* Two-column Comparison: Identificação vs Imagine */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .panel-card {
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .panel-card.dark {
+      background: linear-gradient(155deg, var(--navy), #103A40);
+      color: #fff;
+      border-color: transparent;
+    }
+    .panel-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .check-list { list-style: none; display: grid; gap: 11px; font-size: 13.8px; }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dot-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .panel-card.dark .dot-icon {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5EEAD4;
+    }
+
+    /* Diferenciais + Ryodoraku */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .feat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .feat-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .feat-card p { font-size: 13.2px; color: var(--muted); }
+    .feat-card.highlight {
+      background: linear-gradient(135deg, #E8FAF7, #F0FDFB);
+      border-color: rgba(15, 157, 144, 0.45);
+    }
+
+    /* Técnicas Pills */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .tech-pill {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tech-pill span { color: #5EEAD4; font-size: 15px; }
+    .tech-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 4px 14px rgba(14, 24, 36, 0.05); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .tech-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(14, 24, 36, 0.1); }
+    .tech-card img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; display: block; }
+    .tech-card div { padding: 10px 12px; }
+    .tech-card strong { display: block; color: var(--navy); font-size: 14px; margin-bottom: 2px; }
+    .tech-card p { font-size: 12px; color: var(--muted); line-height: 1.35; }
+    .ryo-block { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px; align-items: center; background: #F8FAFC; border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+    .ryo-fig { background: #fff; border: 1px solid rgba(15,157,144,.35); border-radius: 14px; padding: 10px; margin: 0; box-shadow: 0 8px 20px rgba(15, 157, 144, 0.08); }
+    .ryo-fig img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .ryo-fig figcaption { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 6px; font-weight: 600; }
+    .testi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .testi { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(14, 24, 36, 0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    .testi .stars { color: #F59E0B; letter-spacing: 2px; font-size: 13.5px; }
+    .testi p { font-size: 13px; color: #334155; margin: 6px 0 8px; font-style: italic; line-height: 1.45; }
+    .testi cite { font-size: 12px; font-weight: 700; color: var(--navy); font-style: normal; }
+    .feat-card { padding: 13px 14px; box-shadow: 0 4px 14px rgba(14, 24, 36, 0.04); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .feat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(14, 24, 36, 0.08); }
+    .panel-card { padding: 16px; box-shadow: 0 6px 18px rgba(14, 24, 36, 0.05); }
+    .clinic-photos img { height: 170px; object-position: top center; box-shadow: 0 4px 14px rgba(14, 24, 36, 0.08); }
+    @media (min-width: 768px) {
+      .hero { padding: 30px 0 36px; }
+      .sec { padding: 34px 0; }
+      .hero-carousel { height: 450px; }
+      .clinic-photos { grid-template-columns: 1fr 1fr; }
+      .clinic-photos img { height: 240px; }
+      .ryo-block { grid-template-columns: 1.05fr 0.95fr; gap: 24px; padding: 22px; }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+
+    /* Consultório & Quote */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .clinic-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .clinic-photos img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .quote-box {
+      background: linear-gradient(135deg, var(--teal), #0D7B71);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .quote-box blockquote {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 22px;
+      line-height: 1.28;
+      margin-bottom: 12px;
+    }
+    .quote-box cite { font-style: normal; font-size: 13px; font-weight: 700; color: #CCFBF1; }
+
+    /* Triagem Interativa WhatsApp */
+    .triage-card {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 20px 44px rgba(14, 24, 36, 0.16);
+    }
+    .triage-card h2 { color: #fff; font-size: 22px; }
+    .triage-card .sec-desc { color: rgba(255, 255, 255, 0.78); margin-bottom: 18px; }
+    .step-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5EEAD4;
+      margin: 14px 0 8px;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active {
+      background: var(--teal);
+      border-color: #5EEAD4;
+      color: #fff;
+    }
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 16px;
+    }
+    .name-input::placeholder { color: rgba(255, 255, 255, 0.56); }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 28px 0 24px;
+      font-size: 13px;
+    }
+    .foot-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .foot-grid strong { color: #fff; display: block; margin-bottom: 4px; }
+
+    /* Mobile Sticky CTA */
+    .sticky-wa {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 50;
+      background: linear-gradient(135deg, #16A34A, #15803D);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(21, 128, 61, 0.42);
+    }
+
+    /* Desktop Progressive Enhancement */
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .sticky-wa { display: none; }
+      .nav-links { display: flex; }
+      h1 { font-size: 44px; }
+      h1 em { font-size: 50px; }
+      h2 { font-size: 30px; }
+      .hero { padding: 48px 0 56px; }
+      .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 36px; }
+      .hero-actions { flex-direction: row; }
+      .hero-photo-wrap img { height: 390px; }
+      .sec { padding: 54px 0; }
+      .dual-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .tech-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .clinic-grid { grid-template-columns: 1.1fr 0.9fr; gap: 28px; }
+      .clinic-photos img { height: 240px; }
+      .triage-card { padding: 34px; }
+      .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Medicina Chinesa &amp; Acupuntura em Lagoa Santa · Rua Carlos Dias Ribeiro, 1200 – Várzea
+  </div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#topo">
+        <div class="brand-monogram">VV</div>
+        <div class="brand-txt">
+          <strong>Dr. Vinicius Viana</strong>
+          <span>Medicina Chinesa · Acupuntura</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#para-quem">Para Quem É</a>
+        <a href="#diferenciais">Exame Ryodoraku</a>
+        <a href="#tecnicas">Técnicas</a>
+        <a href="#agendar">Agendar</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/5531991672070?text=Ol%C3%A1%20Dr.%20Vinicius!%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Recupere sua <em>saúde</em> e qualidade de vida.</h1>
+        <p class="hero-sub">
+          Tratamentos especializados para dores crônicas e equilíbrio emocional através da Medicina Chinesa, Acupuntura e avaliação pelo Exame Ryodoraku.
+        </p>
+        <div class="cred-bar">
+          <strong>Dr. Vinicius Viana · CRF-MG 21.786</strong>
+          <span>Farmacêutico e Doutor em Ciências (UFMG) · Especialista em Medicina Chinesa e Acupuntura</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#agendar">Agendar Minha Avaliação →</a>
+          <a class="btn btn-outline-light" href="#diferenciais">Conhecer o Exame Ryodoraku</a>
+        </div>
+        <div class="hero-pills">
+          <span class="hero-pill">✓ Métodos naturais e seguros</span>
+          <span class="hero-pill">✓ Resultados reais e duradouros</span>
+          <span class="hero-pill">✓ Centenas de atendimentos</span>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <div class="hero-carousel" id="hero-carousel">
+          <img class="active" src="./hero.jpg" alt="Consultório Dr. Vinicius Viana - Medicina Chinesa e Acupuntura em Lagoa Santa" />
+          <img src="./dr-vinicius.jpg" alt="Dr. Vinicius Viana - Medicina Chinesa e Acupuntura" />
+          <div class="hero-dots">
+            <button type="button" class="hero-dot active" aria-label="Consultório"></button>
+            <button type="button" class="hero-dot" aria-label="Dr. Vinicius Viana"></button>
+          </div>
+        </div>
+        <div class="hero-badge-card">
+          <div>
+            <strong>Consultório em Lagoa Santa</strong>
+            <span>Atendimento individualizado e humanizado</span>
+          </div>
+          <span class="rating-chip">CRF-MG 21.786</span>
+        </div>
+      </div>
+
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="./hero.jpg">
+          <source src="./video-apresentacao.mp4" type="video/mp4" />
+        </video>
+        <div class="video-cap">Conheça um pouco mais do meu trabalho e atendimento — Dr. Vinicius Viana</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="para-quem">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Um novo caminho para encontrar saúde de verdade</h2>
+        <p class="sec-desc">Tratamento pensado para ir além de mascarar sintomas e recuperar o equilíbrio completo do seu corpo.</p>
+      </div>
+
+      <div class="dual-grid">
+        <div class="panel-card">
+          <h3>Quando o corpo dá sinais de alerta:</h3>
+          <ul class="check-list">
+            <li><span class="dot-icon">!</span><span><strong>Convive com dores pelo corpo</strong> como enxaqueca, fibromialgia, artrose, artrite, bursite, tendinite, dor lombar, no joelho ou no quadril.</span></li>
+            <li><span class="dot-icon">!</span><span><strong>Já tentou de tudo:</strong> diversos tratamentos e medicamentos, mas as dores e os outros sintomas sempre voltam.</span></li>
+            <li><span class="dot-icon">!</span><span>Sente <strong>ansiedade, estresse, cansaço</strong> constante ou sofre com <strong>insônia</strong>.</span></li>
+          </ul>
+        </div>
+
+        <div class="panel-card dark">
+          <h3>Imagine você voltar a:</h3>
+          <ul class="check-list">
+            <li><span class="dot-icon">✓</span><span>Caminhar, trabalhar e viver <strong>sem dores</strong>.</span></li>
+            <li><span class="dot-icon">✓</span><span><strong>Dormir uma noite inteira</strong> e acordar com disposição.</span></li>
+            <li><span class="dot-icon">✓</span><span>Manter sua <strong>ansiedade e estresse sob controle</strong>.</span></li>
+            <li><span class="dot-icon">✓</span><span>Sentir seu corpo mais <strong>leve, saudável e equilibrado</strong>.</span></li>
+            <li><span class="dot-icon">✓</span><span>Aproveitar mais sua família e os <strong>momentos que importam</strong>.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="diferenciais">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Nossos Diferenciais</span>
+        <h2>Diagnóstico preciso com tecnologia exclusiva + acompanhamento contínuo</h2>
+        <p class="sec-desc">Cada atendimento é personalizado conforme as suas necessidades, objetivos e resposta real do organismo.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="feat-card highlight">
+          <strong>Exame Ryodoraku (Tecnologia Exclusiva)</strong>
+          <p>Eletrodiagnóstico dos canais energéticos e órgãos do corpo para mapear seu quadro de saúde e visualizar a evolução de todo o tratamento.</p>
+        </article>
+        <article class="feat-card">
+          <strong>Avaliação Clínica Completa</strong>
+          <p>Diagnóstico clínico minucioso pela Medicina Tradicional Chinesa antes de definir o seu protocolo individual.</p>
+        </article>
+        <article class="feat-card">
+          <strong>Planos de Tratamento Sob Medida</strong>
+          <p>Jornada estruturada para recuperar sua saúde conforme suas metas — do alívio agudo à estabilização.</p>
+        </article>
+        <article class="feat-card">
+          <strong>Acompanhamento Contínuo</strong>
+          <p>Suporte durante todo o tratamento e orientações práticas no pós-alta para manter os resultados.</p>
+        </article>
+        <article class="feat-card">
+          <strong>Dietoterapia Chinesa</strong>
+          <p>Orientação alimentar baseada na Medicina Chinesa para potencializar energia, digestão e bem-estar diário.</p>
+        </article>
+        <article class="feat-card">
+          <strong>Atendimento Personalizado</strong>
+          <p>Centenas de atendimentos realizados para pacientes de Lagoa Santa e Belo Horizonte.</p>
+        </article>
+      </div>
+
+      <div class="ryo-block">
+        <div class="ryo-txt">
+          <span class="sec-kicker">Exame Ryodoraku</span>
+          <h2>Veja seu corpo em números — e acompanhe sua evolução</h2>
+          <p class="sec-desc">O Ryodoraku é um eletrodiagnóstico que mede a energia dos canais e órgãos do corpo. O gráfico mostra o que está em excesso ou deficiência e, a cada etapa do tratamento, você visualiza sua melhora de forma objetiva.</p>
+          <ul class="check-list">
+            <li><span class="dot-icon">1</span><span><strong>Avaliação completa:</strong> queixas, histórico de saúde, língua e pulso.</span></li>
+            <li><span class="dot-icon">2</span><span><strong>Exame Ryodoraku:</strong> mapeamento dos canais e órgãos.</span></li>
+            <li><span class="dot-icon">3</span><span><strong>Início do tratamento:</strong> protocolo personalizado de acupuntura.</span></li>
+            <li><span class="dot-icon">4</span><span><strong>Orientações de saúde:</strong> dietoterapia chinesa e hábitos.</span></li>
+          </ul>
+        </div>
+        <figure class="ryo-fig">
+          <img src="./ryodoraku.jpg" alt="Gráfico do Exame Ryodoraku" />
+          <figcaption>Exemplo de gráfico do Exame Ryodoraku</figcaption>
+        </figure>
+      </div>
+
+      <div style="margin-top:28px;" id="tecnicas">
+        <span class="sec-kicker">Técnicas Utilizadas</span>
+        <h2>Recursos terapêuticos integrados</h2>
+        <div class="tech-grid">
+          <div class="tech-card-clean" style="background-image:url('./tec-acupuntura.jpg');"><strong>✦ Acupuntura</strong><p>Agulhas finíssimas em pontos específicos para aliviar dores e reequilibrar o organismo.</p></div>
+          <div class="tech-card-clean" style="background-image:url('./tec-agulhas.jpg');"><strong>✦ Auriculoterapia</strong><p>Estímulo de pontos na orelha, ótimo para ansiedade, compulsões e dores.</p></div>
+          <div class="tech-card-clean" style="background-image:url('./tec-detalhe.jpg');"><strong>✦ Cranioacupuntura</strong><p>Pontos no couro cabeludo com ação no sistema nervoso e nas dores crônicas.</p></div>
+          <div class="tech-card-clean" style="background-image:url('./dr-consultorio.jpg');"><strong>✦ Ventosa</strong><p>Sucção que libera tensões musculares e melhora a circulação.</p></div>
+          <div class="tech-card-clean" style="background-image:url('./tec-guasha.jpg');"><strong>✦ Gua sha</strong><p>Raspagem terapêutica que solta a musculatura e reduz inflamações.</p></div>
+          <div class="tech-card-clean" style="background-image:url('./dr-tratamento.jpg');"><strong>✦ Moxabustão</strong><p>Calor da artemísia aquecendo pontos para fortalecer a energia do corpo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-navy">
+    <div class="wrap clinic-grid">
+      <div class="clinic-photos">
+        <img src="./dr-vinicius.jpg" alt="Dr. Vinicius Viana" style="object-position:55% 16%;" />
+        <img src="./hero.jpg" alt="Consultório Dr. Vinicius Viana" />
+        <img src="./consultorio-2.jpg" alt="Sala de atendimento Dr. Vinicius Viana em Lagoa Santa" />
+        <img src="./dr-cafe.jpg" alt="Dr. Vinicius Viana" style="object-position:50% 24%;" />
+      </div>
+      <div class="quote-box">
+        <blockquote>“A Medicina Chinesa vai além de tratar seus sintomas, cuida de você por inteiro e devolve a sua saúde física, mental e emocional.”</blockquote>
+        <cite>Dr. Vinicius Viana · CRF-MG 21.786 · Doutor em Ciências (UFMG)</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="depoimentos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">Depoimentos</span>
+        <h2>Veja como foi a experiência de outros pacientes</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi"><span class="stars">★★★★★</span><p>“Vinicius é um profissional maravilhoso! Com uma escuta apurada, avaliando o paciente de forma holística! Explicando todo o processo e etapas do seu tratamento! Gratidão, por todo o cuidado!”</p><cite>— L. C. S., 35 anos</cite></div>
+        <div class="testi"><span class="stars">★★★★★</span><p>“Meu tratamento com o Dr. Vinicius foi incrível. Já tinha feito acupuntura algumas vezes e o melhor resultado que eu tive foi com ele. Melhorou minhas dores na coluna, acabou com as alergias e minha cabeça parou de doer.”</p><cite>— A. C. G., 52 anos</cite></div>
+        <div class="testi"><span class="stars">★★★★★</span><p>“Profissionalismo, ético e um cuidado diferenciado com cada paciente. Local lindo e harmonioso com a natureza. Super indico!”</p><cite>— J. M. C. A., 43 anos</cite></div>
+        <div class="testi"><span class="stars">★★★★★</span><p>“Ótimo atendimento… com certeza vamos continuar o tratamento! Super indico!!”</p><cite>— A. P. P., 74 anos</cite></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="agendar">
+    <div class="wrap">
+      <div class="triage-card">
+        <span class="sec-kicker" style="color:#5EEAD4;">Agendamento em 3 Cliques</span>
+        <h2>Agende sua consulta no WhatsApp já com seu foco selecionado</h2>
+        <p class="sec-desc">Escolha o que mais se aproxima da sua necessidade agora e envie sua mensagem pronta direto para o consultório.</p>
+
+        <span class="step-lbl">1. Qual é a sua principal queixa ou interesse?</span>
+        <div class="chip-group" id="topic-chips">
+          <button type="button" class="chip active" data-val="Dores crônicas (enxaqueca, coluna, articulações)">Dores Crônicas / Coluna</button>
+          <button type="button" class="chip" data-val="Ansiedade, estresse, cansaço ou insônia">Ansiedade / Insônia</button>
+          <button type="button" class="chip" data-val="Avaliação Completa + Exame Ryodoraku">Avaliação + Exame Ryodoraku</button>
+          <button type="button" class="chip" data-val="Acupuntura, Auriculoterapia ou Ventosa">Acupuntura / Ventosa</button>
+        </div>
+
+        <span class="step-lbl">2. Melhor turno para atendimento em Lagoa Santa:</span>
+        <div class="chip-group" id="time-chips">
+          <button type="button" class="chip active" data-val="Período da manhã">Manhã</button>
+          <button type="button" class="chip" data-val="Período da tarde">Tarde</button>
+          <button type="button" class="chip" data-val="Final da tarde">Final da tarde</button>
+        </div>
+
+        <span class="step-lbl">3. Seu nome:</span>
+        <input type="text" id="patient-name" class="name-input" placeholder="Digite seu nome completo ou primeiro nome" />
+
+        <a id="wa-send-btn" class="btn btn-primary" style="width:100%;" href="https://wa.me/5531991672070" target="_blank" rel="noopener">
+          Agendar pelo WhatsApp · (31) 99167-2070 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <strong>Dr. Vinicius Viana · Medicina Chinesa &amp; Acupuntura</strong>
+        <span>Farmacêutico e Doutor em Ciências (UFMG) · CRF-MG 21.786</span>
+      </div>
+      <div>
+        <strong>Consultório</strong>
+        <span>Rua Carlos Dias Ribeiro 1200, Várzea · Lagoa Santa - MG</span>
+      </div>
+      <div>
+        <strong>Canais Diretos</strong>
+        <span>WhatsApp: (31) 99167-2070 · Instagram: @drviniciusacupuntura</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="sticky-wa" href="#agendar">Agendar Consulta · (31) 99167-2070</a>
+
+  <script>
+    (function () {
+      let selectedTopic = "Dores crônicas (enxaqueca, coluna, articulações)";
+      let selectedTime = "Período da manhã";
+      const nameEl = document.getElementById("patient-name");
+      const btn = document.getElementById("wa-send-btn");
+
+      function updateHref() {
+        const who = (nameEl.value || "").trim();
+        const intro = who ? `Olá, Dr. Vinicius! Me chamo ${who}.` : "Olá, Dr. Vinicius!";
+        const text = `${intro} Gostaria de agendar uma avaliação com foco em: ${selectedTopic} (${selectedTime}).`;
+        btn.href = `https://wa.me/5531991672070?text=${encodeURIComponent(text)}`;
+      }
+
+      document.querySelectorAll("#topic-chips .chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          document.querySelectorAll("#topic-chips .chip").forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          selectedTopic = c.dataset.val;
+          updateHref();
+        });
+      });
+
+      document.querySelectorAll("#time-chips .chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          document.querySelectorAll("#time-chips .chip").forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          selectedTime = c.dataset.val;
+          updateHref();
+        });
+      });
+
+      nameEl.addEventListener("input", updateHref);
+      updateHref();
+    })();
+  </script>
+  <script>
+    (function () {
+      const imgs = document.querySelectorAll('#hero-carousel img');
+      const dots = document.querySelectorAll('#hero-carousel .hero-dot');
+      if (imgs.length < 2) return;
+      let idx = 0;
+      const show = (n) => {
+        idx = n % imgs.length;
+        imgs.forEach((im, i) => im.classList.toggle('active', i === idx));
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      };
+      dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+      setInterval(() => show(idx + 1), 4000);
+    })();
+  </script>
+</body>
+</html>
