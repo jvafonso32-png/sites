@@ -20,3 +20,13 @@
     - 3D Visual Accents / Icons: `https://3dicons.co/`
 - **Mobile-First Mandatory Rule (Production Projects):**
   - Every website moving into production (`FECHAMENTO_*` / final client deliveries) MUST be built **Mobile-First** first (design, test, and visually verify `360px–430px` mobile viewport, touch targets, sticky/thumb-zone WhatsApp CTAs, typography spacing, and 0 horizontal overflow BEFORE Desktop `@media (min-width: 768px)` progressive enhancement).
+- **Cloudflare Workers Static Assets Deploy Rule (Primary Cloud):**
+  - When Netlify fails or hits credit limits, deploy static sites directly to **Cloudflare Workers Static Assets** via Wrangler CLI using `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`:
+    `npx --yes wrangler deploy --assets="<folder>" --name <worker-name> --compatibility-date 2026-11-30`
+  - Always verify HTTP `200` on `index.html` and all media assets (`.jpg`, `.mp4`) after deploy before notifying the client.
+- **Client Media, Framing & Layout Refinement Rules:**
+  - **Portrait Framing:** Never crop a client's head or face; always use `object-fit: cover; object-position: 55% 18%;` (or `top center`) with sufficient container height (`>= 360px` mobile / `>= 450px` desktop) above any overlay badges.
+  - **Real Assets Over AI:** If a client requests real photos or videos, remove AI-generated placeholders immediately and use their real photos (e.g., as subtle dark-overlay card backgrounds) or `<video controls playsinline preload="metadata">` blocks.
+  - **Scroll & Visual Rhythm:** Keep vertical padding compact (`24px–34px`), alternate section backgrounds (light, soft teal, dark navy, white) for clear visual separation, and support photo carousels in the hero when requested.
+- **WhatsApp Personal CDP Automation Rule (`port 9222`):**
+  - Launch/reuse Chrome CDP via `scripts_autonomos/outbound_engine/wpp_chrome_session.py` and verify `#main` message delivery before logging to `workspace/outbound_logs/wpp_dispatch_log.jsonl`. Never close the user's Chrome window.
