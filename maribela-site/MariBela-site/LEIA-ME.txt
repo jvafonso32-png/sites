@@ -1,0 +1,30 @@
+MariBela Bijus e Artesanatos — arquivos do site
+================================================
+
+O QUE TEM AQUI
+- index.html : o site inteiro (visual + programação)
+- img/       : fotos dos produtos e trabalhos
+
+É um site estático: não precisa de servidor, banco de dados nem login.
+
+ANTES DE PUBLICAR
+Abra o index.html em um editor de texto e, perto da linha 280, preencha:
+  const WHATSAPP = "55DDDNUMERO";   (só números, com 55 e DDD. Ex.: "5511999998888")
+  const INSTAGRAM = "usuario";      (sem o @)
+Sem o número, o botão "Enviar pedido" não abre o WhatsApp.
+
+COMO PUBLICAR
+Qualquer hospedagem de site estático serve. Exemplos:
+- Netlify: app.netlify.com/drop e arrastar a pasta MariBela-site
+- Vercel, GitHub Pages ou a hospedagem que vocês já usam
+Domínio próprio (ex.: maribela.com.br) é registrado à parte (registro.br) e ligado à hospedagem.
+
+COMO FUNCIONA O PEDIDO
+A sacolinha fica salva no navegador da cliente (localStorage). Ao enviar, o site monta
+uma mensagem com todas as escolhas e abre o WhatsApp (wa.me) com o texto pronto, ou
+permite copiar para enviar pelo Instagram. Valor e prazo são combinados na conversa.
+
+ONDE MUDAR PRODUTOS
+Categorias, opções, cores e regras: objeto CATS dentro do <script> do index.html.
+Fotos: pasta img/ (para trocar, substitua o arquivo mantendo o mesmo nome).
+Fontes: Baloo 2 e Nunito, carregadas do Google Fonts.

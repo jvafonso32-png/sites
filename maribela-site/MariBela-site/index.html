@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MariBela Bijus e Artesanatos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: carinhosa, alegre, de lojinha artesanal — fácil para quem compra pelo celular.
+   IDEA: um catálogo de cartelas: cada tipo de biju é uma cartela que abre a encomenda personalizada.
+   PICTURE: mosaico das fotos reais sobre campo pink; cartões do catálogo com a foto de cada peça.
+   COLOUR and TYPE: pink #e2338b dominante, roxo #5a2a8c de apoio, lilás claro de fundo; Baloo 2 + Nunito.
+   LAYOUT: início = destaque + catálogo; página do tipo = encomenda (paletas + modelo) + fotos de inspiração; sacolinha única. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff6fb,#1c0f24);--card:light-dark(#ffffff,#2a1735);--ink:light-dark(#3a1846,#fbe8f4);
+--soft:light-dark(#7b5a86,#cdb3d6);--pink:#e2338b;--pinkd:light-dark(#c41f73,#ff6fb2);--purple:light-dark(#5a2a8c,#c39af0);
+--lilac:light-dark(#f6e6f7,#33193f);--line:light-dark(#efd3ea,#4a2a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;color:var(--purple)}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:0;font-weight:800;cursor:pointer;text-decoration:none;background:var(--pink);color:#fff}
+.btn:hover{background:#c41f73}.btn.alt{background:transparent;color:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
+.btn.alt:hover{background:var(--lilac)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.muted{color:var(--soft)}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:"Baloo 2";font-weight:800;font-size:24px;color:var(--pinkd);white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+.links a:hover{background:var(--lilac)}
+.bag{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:#5a2a8c;color:#fff;cursor:pointer;flex:none}
+.bag svg{width:22px;height:22px}
+.bag b{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);font-size:12px;line-height:22px;display:none}
+.bag b.on{display:block}
+@media(max-width:700px){.links{display:none}.bag{margin-left:auto}}
+/* início */
+.hero{background:var(--lilac)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:var(--soft);max-width:34em;margin:16px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mosaic{position:relative;aspect-ratio:1/.9;background:var(--pink);border-radius:36px;overflow:hidden}
+.mosaic img{position:absolute;width:30%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:5px solid #fff;box-shadow:0 12px 24px rgba(70,10,60,.35)}
+.mosaic img:nth-of-type(1){left:4%;top:5%;transform:rotate(-7deg)}
+.mosaic img:nth-of-type(2){left:35%;top:3%;transform:rotate(3deg)}
+.mosaic img:nth-of-type(3){left:66%;top:6%;transform:rotate(8deg)}
+.mosaic img:nth-of-type(4){left:5%;top:50%;transform:rotate(5deg);z-index:2}
+.mosaic img:nth-of-type(5){left:35%;top:52%;transform:rotate(-4deg);z-index:2}
+.mosaic img:nth-of-type(6){left:65%;top:49%;transform:rotate(6deg);z-index:2}
+.mosaic svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.mosaic{max-width:480px;width:100%;margin:0 auto;order:-1}}
+.head p{margin:6px 0 22px;color:var(--soft)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.cat{position:relative;display:block;text-decoration:none;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(120,20,90,.18)}
+.cat .ph{aspect-ratio:4/4.4;background:var(--lilac)}
+.cat .ph img,.cat .ph svg{width:100%;height:100%;object-fit:cover}
+.cat .lb{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cat h3{font-size:22px;font-weight:800;color:var(--purple)}
+.cat small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.arrow{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font-weight:800}
+@media(max-width:560px){.cat h3{font-size:18px}.cat .lb{padding:10px 12px 12px}.arrow{width:32px;height:32px}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;margin-top:24px}
+.step{background:var(--lilac);border-radius:24px;padding:24px}
+.step svg{width:48px;height:48px;margin-bottom:10px}
+.step p{margin:8px 0 0;color:var(--soft)}
+/* página do tipo */
+.crumb{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:14px;flex-wrap:wrap}
+.crumb a{color:var(--pinkd);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.crumb a:hover{text-decoration:underline}
+.ctop p{color:var(--soft);font-size:17px;margin:10px 0 24px;max-width:46em}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mode{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;padding:14px;border-radius:24px;background:var(--card);border:2px solid var(--line);transition:border-color .2s}
+.mode:hover{border-color:var(--pink)}
+.mode[aria-current=page]{border-color:var(--pink);background:var(--lilac);box-shadow:0 0 0 2px var(--pink)}
+.mode .mi{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--lilac)}
+.mode .mi img,.mode .mi svg{width:100%;height:100%;object-fit:cover}
+.mode h3{font-size:24px;font-weight:800;color:var(--purple)}
+.mode p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.modes.compact .mode{grid-template-columns:56px minmax(0,1fr);padding:10px 14px}
+.modes.compact .mode h3{font-size:19px}.modes.compact .mode p{display:none}
+@media(max-width:620px){.modes{grid-template-columns:1fr}.mode{grid-template-columns:88px minmax(0,1fr)}.modes.compact{grid-template-columns:1fr 1fr}.modes.compact .mode{grid-template-columns:1fr;text-align:center}.modes.compact .mi{display:none}}
+#sub{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:18px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.card .ph{aspect-ratio:1;overflow:hidden;border:0;padding:0;background:#222;width:100%;cursor:zoom-in}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:17px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap}
+.card .btn{min-height:44px;padding:0 16px;font-size:15px}
+.price{font-weight:800;color:var(--pinkd);white-space:nowrap}
+.badge{display:inline-block;font-size:12px;font-weight:800;color:#1f6b4f;background:#d9f6ea;border-radius:999px;padding:2px 10px;width:max-content}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--lilac);border-radius:24px}
+.empty p{color:var(--soft);margin:8px 0 18px}
+/* encomenda */
+.enc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:start}
+@media(max-width:860px){.enc{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,28px);display:grid;gap:22px}
+.panel h3{font-size:22px;font-weight:800;color:var(--purple);margin-bottom:10px}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:620px){.pals{grid-template-columns:1fr}}
+.pal{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:14px;cursor:pointer;display:grid;gap:10px}
+.pal[aria-pressed=true]{border-color:var(--pink);background:var(--lilac);box-shadow:0 0 0 2px var(--pink)}
+.pal .sws{display:flex}
+.pal .sws i{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);margin-right:-8px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pal strong{font-family:"Baloo 2";font-size:19px;line-height:1.1}
+.pal span{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+.mic{margin-top:14px;background:var(--lilac);border-radius:18px;padding:16px;max-width:420px}
+.micH{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+#micN{font-weight:800;background:var(--card);border-radius:999px;padding:2px 12px;white-space:nowrap}#micN.ok{background:#d9f6ea;color:#1f6b4f}
+.micR{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-weight:700}
+.micR output{min-width:28px;text-align:center;font-weight:800;font-size:18px}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.aviso{background:var(--lilac);border-radius:18px;padding:16px 18px;border-left:0}
+.aviso strong{font-family:"Baloo 2";font-size:21px;color:var(--pinkd);display:block;line-height:1.15}
+.aviso p{margin:6px 0 0;color:var(--ink)}
+.prev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--lilac);border-radius:20px;padding:12px}
+.prevImg{border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#f6e6f7}
+.prevImg img,.prevImg svg{width:100%;height:100%;object-fit:cover;display:block}.prevImg svg{object-fit:contain}
+.prevTx{display:grid;gap:10px;justify-items:start}.prevTx strong{font-family:"Baloo 2";font-size:20px;line-height:1.1;color:var(--pinkd)}
+@media(max-width:520px){.prev{grid-template-columns:1fr}}
+.chips:has(.fotoOp){display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.chip.fotoOp{display:grid;gap:8px;padding:8px;border-radius:18px;min-height:0;text-align:center;font-size:14px;line-height:1.2}
+.chip.fotoOp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.bolas .chip.cor,.bolas .chip.pcor{flex-direction:column;gap:6px;border:0;background:none;box-shadow:none;padding:4px 2px;min-width:70px;font-size:13px;border-radius:14px}
+.bolas .chip.cor i,.bolas .chip.pcor i{width:50px;height:50px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.12)}
+.bolas .chip.cor[aria-pressed=true],.bolas .chip.pcor[aria-pressed=true]{background:var(--lilac);box-shadow:none}
+.bolas .chip.cor[aria-pressed=true] i,.bolas .chip.pcor[aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--pink)}
+.chips:has(.bola){display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.chip.bola{display:grid;justify-items:center;gap:6px;border:0;background:none;padding:6px 2px;border-radius:14px;min-height:0;font-size:13px;line-height:1.2;text-align:center}
+.chip.bola i{width:50px;height:50px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 3px 8px rgba(0,0,0,.12)}
+.chip.bola{position:relative}.chip.bola[data-n]::after{content:attr(data-n);position:absolute;top:2px;right:8px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:#fff;font-size:12px;font-weight:800;line-height:22px;text-align:center}
+.chip.bola i.sq{border-radius:10px}
+.chip.bola[aria-pressed=true]{background:var(--lilac);box-shadow:none}
+.chip.bola[aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--pink)}
+.fitas{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px}
+.fita{display:grid;justify-items:center;gap:6px;border:0;background:none;cursor:pointer;padding:6px 2px;border-radius:16px;font-weight:700;font-size:14px}
+.fita i{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.12);transition:transform .15s}
+.fita span{font-size:13px;line-height:1.2;text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;max-width:100%}
+.fita i.tr{background-image:linear-gradient(var(--c),var(--c)),conic-gradient(#d9d9de 25%,#fff 0 50%,#d9d9de 0 75%,#fff 0);background-size:auto,14px 14px}
+.fita:hover i{transform:scale(1.06)}
+.fita[aria-checked=true],.fita[aria-pressed=true]{background:var(--lilac)}
+.fita[aria-checked=true] i,.fita[aria-pressed=true] i{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--pink)}
+.chip.cor,.chip.pcor{display:inline-flex;align-items:center;gap:8px;padding-left:8px}.chip.cor i,.chip.pcor i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.chip[aria-pressed=true]{border-color:var(--pink);background:var(--lilac);box-shadow:0 0 0 2px var(--pink)}
+label{font-weight:800;display:block;margin-bottom:6px;font-size:15px}
+.field,.qty input{width:100%;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:8px 14px;font-size:16px}
+textarea.field{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:20px;font-weight:800;cursor:pointer;flex:none}
+.qty input{width:72px;text-align:center}
+.side{background:#5a2a8c;color:#fff;border-radius:26px;padding:24px;position:sticky;top:90px}
+.side h3{color:#fff;font-size:22px;font-weight:800}
+.side ul{padding-left:18px;margin:12px 0 0;color:#ecdcf8}.side li{margin:6px 0}
+.side img{border-radius:16px;margin-top:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hint{font-size:14px;color:var(--soft);margin:0}
+footer{background:#2b1036;color:#f6dff0;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer p{margin:4px 0;opacity:.85}
+/* janelas */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(30,6,40,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.box{background:var(--card);border-radius:28px;width:min(760px,100%);max-height:92vh;overflow:auto;position:relative}
+.box .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--lilac);font-size:22px;cursor:pointer;z-index:2}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pv img{width:100%;height:100%;max-height:560px;object-fit:cover}
+.pv .in{padding:28px 24px;display:grid;gap:14px;align-content:start}
+.pv .in p{margin:0;color:var(--soft)}
+@media(max-width:620px){.pv{grid-template-columns:1fr}.pv img{max-height:320px}}
+.drawer .box{width:min(520px,100%);padding:28px 22px}
+.item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img,.item .ic{width:60px;height:60px;border-radius:14px;object-fit:cover}
+.item .ic{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;background:var(--lilac)}
+.item .ic i{width:18px;height:18px;border-radius:50%}
+.item small{color:var(--soft);display:block;font-size:13px}
+.item button{border:0;background:none;color:var(--pinkd);font-weight:800;cursor:pointer;min-height:44px;padding:0 6px}
+.msg{width:100%;min-height:170px;border-radius:14px;border:2px solid var(--line);background:var(--bg);padding:12px;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#5a2a8c;color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;z-index:60;transition:transform .3s}
+.toast.on{transform:translateX(-50%) translateY(0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#inicio" aria-label="MariBela Bijus e Artesanatos, início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20 C12 10 3 11 4 19 C5 26 13 25 20 20Z" fill="#e2338b"/><path d="M20 20 C28 10 37 11 36 19 C35 26 27 25 20 20Z" fill="#e2338b"/><path d="M20 20 L13 34 L17 33 L20 22Z M20 20 L27 34 L23 33 L20 22Z" fill="#c41f73"/><circle cx="20" cy="20" r="4.5" fill="#5a2a8c"/></svg>
+    <span>MariBela<small style="display:block;font:700 12px/1 Nunito,sans-serif;color:var(--purple);margin-top:-2px">Bijus e Artesanatos</small></span></a>
+  <nav class="links" aria-label="Seções"><a href="#catalogo">Catálogo</a><a href="#como">Como pedir</a></nav>
+  <button class="bag" id="bagBtn" aria-label="Abrir sacolinha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="bagN">0</b></button>
+</div></header>
+
+<main id="home">
+<section class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <h1>Bijus feitas à mão, do jeitinho que você sonhou</h1>
+    <p>Tudo feito sob encomenda: escolha o tipo de peça no catálogo, a paleta de cores (pastel, neon ou tons fortes) e o modelo do seu jeito.</p>
+    <div class="cta"><a class="btn" href="#catalogo">Ver o catálogo</a><a class="btn alt" href="#como">Como pedir</a></div>
+  </div>
+  <div class="mosaic" aria-hidden="true">
+    <svg viewBox="0 0 100 90" preserveAspectRatio="none"><g fill="#ffd6ec" opacity=".9"><path d="M88 6l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.8-3.2 1.8.7-3.6-2.7-2.5 3.6-.4z"/><path d="M8 78l1.2 2.5 2.7.3-2 1.9.6 2.7-2.5-1.4-2.4 1.4.5-2.7-2-1.9 2.7-.3z"/></g></svg>
+    <img src="img/fone-strap-arco-iris.jpg" alt=""><img src="img/squishy.jpg" alt=""><img src="img/pulseiras.jpg" alt=""><img src="img/acessorios-cabelo.jpg" alt=""><img src="img/imas-hama-beads.jpg" alt=""><img src="img/caneta-pompom.jpg" alt="">
+  </div>
+</div></section>
+<section class="band" id="catalogo"><div class="wrap">
+  <div class="head"><h2>Catálogo</h2><p>Toque no que você quer comprar.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+<section class="band" id="como" style="padding-top:0"><div class="wrap">
+  <h2>Como pedir</h2>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbd3e8"/><path d="M14 19h20l-1.5 16h-17L14 19Z" fill="#e2338b"/><path d="M19 19v-3a5 5 0 0 1 10 0v3" stroke="#5a2a8c" stroke-width="2.5" fill="none"/></svg><h3>Escolha</h3><p>No catálogo, toque no tipo de peça que você quer encomendar.</p></div>
+    <div class="step"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#e6d4f6"/><circle cx="17" cy="20" r="5" fill="#ff3d8b"/><circle cx="27" cy="18" r="5" fill="#c9a6ec"/><circle cx="23" cy="28" r="5" fill="#9fe3cf"/></svg><h3>Personalize</h3><p>Escolha a paleta (pastel, neon ou tons fortes), as cores e o modelo.</p></div>
+    <div class="step"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#fbd3e8"/><path d="M12 15h24v15H22l-6 5v-5h-4z" fill="#5a2a8c"/><circle cx="19" cy="22.5" r="1.8" fill="#fff"/><circle cx="24" cy="22.5" r="1.8" fill="#fff"/><circle cx="29" cy="22.5" r="1.8" fill="#fff"/></svg><h3>Combine</h3><p>A sacolinha vira uma mensagem pronta. A MariBela responde com valor, prazo e entrega.</p></div>
+  </div>
+</div></section>
+</main>
+
+<main id="catv" class="band" hidden><div class="wrap">
+  <nav class="crumb" aria-label="Você está em"><a href="#catalogo">← Catálogo</a><span aria-hidden="true">›</span><span id="cCrumb"></span></nav>
+  <div class="ctop"><h1 id="cTitle"></h1><p id="cDesc"></p></div>
+  <div id="sub"></div>
+</div></main>
+
+<footer><div class="wrap">
+  <div><strong style="font-family:'Baloo 2';font-size:24px">MariBela</strong><p>Bijus e Artesanatos · peças únicas e personalizadas</p></div>
+  <div><p id="contato"></p><p>Feito com carinho no Brasil</p></div>
+</div></footer>
+
+<div class="ov" id="pOv" role="dialog" aria-modal="true" aria-labelledby="pNome"><div class="box">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <div class="pv"><img id="pImg" alt=""><div class="in">
+    <h2 id="pNome" style="font-size:30px"></h2>
+    <p id="pDesc"></p>
+    <p>Gostou? Encomende uma parecida escolhendo as cores e o modelo.</p>
+    <button class="btn" data-close>Encomendar a minha</button>
+  </div></div>
+</div></div>
+
+<div class="ov drawer" id="bOv" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="box">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <h2 id="bT">Sua sacolinha</h2>
+  <div id="bList"></div><div id="bFoot"></div>
+</div></div>
+
+<div class="ov drawer" id="mOv" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="box">
+  <button class="x" data-close aria-label="Fechar">×</button>
+  <h2 id="mT">Seu pedido está pronto</h2>
+  <p class="hint" id="mHint" style="margin:10px 0 14px"></p>
+  <textarea class="msg" id="mTxt" aria-label="Mensagem do pedido"></textarea>
+  <div class="acts" id="mActs"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ================= CONFIGURAÇÃO DA LOJA =================
+   WHATSAPP: DDI + DDD + número, só dígitos (ex.: "5511999998888").
+   Enquanto estiver vazio, o pedido aparece pronto para copiar. */
+const WHATSAPP = "";
+const INSTAGRAM = "";
+
+const COR = {"Rosa":"#f7a8cb","Pink":"#ff3d8b","Lilás":"#c9a6ec","Roxo":"#7b3fb5","Menta":"#9fe3cf","Verde":"#a6e36b","Verde-água":"#8fd8d2","Amarelo":"#f2ea3a","Pêssego":"#f6cfa8","Pérola":"#f4efe9","Azul bebê":"#a9d8f5","Vermelho":"#d8283a","Laranja":"#ff9a3c"};
+
+/* ================= PALETAS DE COR =================
+   A cliente escolhe a paleta e depois as cores dentro dela.
+   Para mudar uma cor: troque o nome e o código (#RRGGBB). */
+const PALETAS = [
+ {nome:"Pastel",desc:"Suaves e delicadas",cores:[["Rosa bebê","#f9c3d8"],["Roxo claro","#d5bff2"],["Azul bebê","#bcdff7"],["Verde claro","#c3eec6"],["Amarelo claro","#fbf0a6"]]},
+ {nome:"Neon",desc:"Vibrantes e brilhantes",cores:[["Rosa neon","#ff2d95"],["Laranja neon","#ff7a1a"],["Amarelo neon","#e6ff2b"],["Verde neon","#39f56a"],["Azul neon","#1fd2ff"],["Roxo neon","#b026ff"]]},
+ {nome:"Tons fortes",desc:"Cores intensas e marcantes",cores:[["Vermelho","#d01f2f"],["Pink","#d81b78"],["Roxo","#6a2aa8"],["Azul royal","#1f4fd1"],["Verde bandeira","#13924a"],["Laranja","#f06a12"],["Preto","#1c1a1b"],["Branco","#f8f7f4"]]}
+];
+PALETAS.forEach(p=>p.cores.forEach(([n,h])=>COR[n]=h));
+/* Cores de tinta dos squishies (troque aqui quando chegarem cores novas) */
+PALETAS.push({nome:"Cores",oculta:true,cores:[["Preto","#1c1a1b"],["Branco","#f8f7f4"],["Lilás","#a98be0"],["Amarelo","#f5cf1d"],["Verde","#3cc35a"],["Azul","#3d86e0"],["Rosa","#f28fa0"],["Vermelho","#d22b3a"],["Laranja","#f57c28"],["Salmão","#fa9b85"],["Marrom","#7a4a2b"]]});
+PALETAS[PALETAS.length-1].cores.forEach(([n,h])=>{if(!COR[n])COR[n]=h});
+
+/* ================= CATÁLOGO =================
+   Cada tipo tem: capa, descrição e as opções que a cliente pode mudar. As paletas de cor valem para todos. */
+const CATS = [
+ {id:"brincos",nome:"Brincos",capa:"brinco-perola-branca.jpg",desc:"Estrelinhas com carinha, bolinhas e pérolas, com gancho transparente e levinho.",
+  modelos:[
+   {nome:"Estrelinha com carinha",cores:[["Rosa pink","#ff3d8b"],["Rosa bebê","#f9c3d8"],["Azul claro","#a6dcef"],["Verde","#a6e36b"],["Amarelo","#f2ea3a"],["Branco","#f7f3ee"]]},
+   {nome:"Bolinha",cores:[["Branco","#f7f3ee"],["Amarelo","#ecf03c"],["Azul","#8fcfe6"],["Rosa","#ff4f93"]]},
+   {nome:"Pérola",cores:[["Pérola branca","#f3eee8"],["Pérola verde","#a9d9c6"]]}],
+  opcoes:[]},
+ {id:"canetas",nome:"Canetas",corUnica:"Cor da fita",
+  fitas:[["Amarelo","#f7c814"],["Azul bebê","#a8ccee"],["Pink","#e0407f"],["Verde-água","#8edcdf"],["Verde","#6f9c2b"],["Lilás","#b9a2e9"],["Laranja","#f2611d"],["Vermelho","#c3122c"],["Dourado claro","#e6c97a"],["Dourado escuro","#9c7a2c"]],
+  capa:"caneta-pompom.jpg",desc:"Canetas encapadas com fita, com buquê de pompons ou pompom grande no topo, laço, apliques e miçangas.",
+  opcoes:[{nome:"Topo da caneta",notaAbaixo:true,notaSe:[{regras:[{0:["Buquê de pompons coloridos","Pompom grande azul"]}],texto:"Atenção: os pompons são comprados conforme os pedidos, então o prazo de entrega pode ser maior. A MariBela confirma o prazo na resposta."}],itens:["Buquê de pompons coloridos","Pompom grande azul"]},
+   {nome:"Aplique 1",opcional:true,ajuda:"Quer o laço? É opcional.",itens:["Laço"]},
+   {nome:"Aplique 2",opcional:true,ajuda:"Escolha um, se quiser.",mostrarSe:{seOp:0,valores:["Pompom grande azul"]},itens:["Coração","Estrela","Morango","Sereia","Picolé","Borboleta","Flor"]},
+   {nome:"Abaixo do aplique",opcional:true,multi:true,ajuda:"Escolha, se quiser.",itens:["Miçangas"],micangas:{quando:"Miçangas",tipos:["Letra","Flor","Coração","Estrela"],total:4}}]},
+ {id:"strap",nome:"Fone Strap",opcoesAntes:true,semCores:true,capa:"fone-strap-arco-iris.jpg",desc:"Cordinhas de celular com miçangas, pérolas e florzinhas.",
+  opcoes:[{nome:"Tamanho",itens:["Curto (pulso)","Longo (pescoço)"]},{nome:"Bolinha principal",ajuda:"A bolinha principal é o coraçãozinho. Toque na cor que você quer.",bolinhas:{"Roxo":"#7b3fb5","Branco":"#f8f7f4","Rosa escuro":"#e2337f","Rosa claro":"#f9c6d9","Verde":"#3cc35a","Lilás":"#c9a6ec"},itens:["Roxo","Branco","Rosa escuro","Rosa claro","Verde","Lilás"]},
+   {nome:"Miçangas antes da bolinha semi-principal",multi:true,porTamanho:{op:0,"Curto (pulso)":{max:9,contas:[1,3,9]},"Longo (pescoço)":{max:12,contas:[1,2,3,4,6,12]}},ordemNum:true,ajuda:"Escolha as miçangas que virão antes da bolinha semi-principal.",notaSe:[{regras:[{}],texto:"Atenção: o fone strap tem 2 lados, um igual ao outro. As bolinhas serão colocadas na ordem que você escolher."}],bolinhas:{"Pérola":"radial-gradient(circle at 35% 30%,#fff 0 15%,#f3e9e2 45%,#d9c7bd 100%)","Prata":"radial-gradient(circle at 35% 30%,#fff 0 8%,#c9ccd2 45%,#333 130%)","Dourada":"radial-gradient(circle at 35% 30%,#fff 0 8%,#d9a93a 45%,#333 130%)","Rosa transparente":"linear-gradient(rgba(255,110,170,.5),rgba(255,110,170,.5)),conic-gradient(#d9d9de 25%,#fff 0 50%,#d9d9de 0 75%,#fff 0) 0 0/14px 14px","Vermelha metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#d4202f 45%,#333 130%)","Branca":"#f8f7f4","Verde":"#3cc35a","Azul claro":"#9fd3f5","Azul escuro":"#1d3a8a","Rosa pink":"#ff3d9a","Rosa claro":"#f9c6d9","Amarela":"#f6dd2a","Amarelo escuro":"#e0a816","Azul metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#3a7bd5 45%,#333 130%)","Verde metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#2fae5a 45%,#333 130%)","Rosa metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#e8579b 45%,#333 130%)","Quadrada rosa clara":"#f9c6d9","Quadrada lilás":"#c9a6ec","Quadrada azul clara":"#a9d4f5","Quadrada branca":"#f8f7f4"},itens:["Pérola","Prata","Dourada","Rosa transparente","Vermelha metálica","Branca","Verde","Azul claro","Azul escuro","Rosa pink","Rosa claro","Amarela","Amarelo escuro","Azul metálica","Verde metálica","Rosa metálica","Quadrada rosa clara","Quadrada lilás","Quadrada azul clara","Quadrada branca"]},
+   {nome:"Bolinha semi-principal",ajuda:"Escolha a bolinha semi-principal. É um coraçãozinho das mesmas cores que a bolinha principal.",notaAbaixo:true,notaSe:[{regras:[{}],texto:"Atenção: a bolinha que você escolher ficará bem no meio do fone strap."}],bolinhas:{"Roxo":"#7b3fb5","Branco":"#f8f7f4","Rosa escuro":"#e2337f","Rosa claro":"#f9c6d9","Verde":"#3cc35a","Lilás":"#c9a6ec"},itens:["Roxo","Branco","Rosa escuro","Rosa claro","Verde","Lilás"]},
+   {nome:"Miçangas depois da bolinha semi-principal",multi:true,porTamanho:{op:0,"Curto (pulso)":{max:9,contas:[1,3,9]},"Longo (pescoço)":{max:12,contas:[1,2,3,4,6,12]}},ordemNum:true,ajuda:"Escolha as miçangas que virão depois da bolinha semi-principal.",bolinhas:{"Pérola":"radial-gradient(circle at 35% 30%,#fff 0 15%,#f3e9e2 45%,#d9c7bd 100%)","Prata":"radial-gradient(circle at 35% 30%,#fff 0 8%,#c9ccd2 45%,#333 130%)","Dourada":"radial-gradient(circle at 35% 30%,#fff 0 8%,#d9a93a 45%,#333 130%)","Rosa transparente":"linear-gradient(rgba(255,110,170,.5),rgba(255,110,170,.5)),conic-gradient(#d9d9de 25%,#fff 0 50%,#d9d9de 0 75%,#fff 0) 0 0/14px 14px","Vermelha metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#d4202f 45%,#333 130%)","Branca":"#f8f7f4","Verde":"#3cc35a","Azul claro":"#9fd3f5","Azul escuro":"#1d3a8a","Rosa pink":"#ff3d9a","Rosa claro":"#f9c6d9","Amarela":"#f6dd2a","Amarelo escuro":"#e0a816","Azul metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#3a7bd5 45%,#333 130%)","Verde metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#2fae5a 45%,#333 130%)","Rosa metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#e8579b 45%,#333 130%)","Quadrada rosa clara":"#f9c6d9","Quadrada lilás":"#c9a6ec","Quadrada azul clara":"#a9d4f5","Quadrada branca":"#f8f7f4"},itens:["Pérola","Prata","Dourada","Rosa transparente","Vermelha metálica","Branca","Verde","Azul claro","Azul escuro","Rosa pink","Rosa claro","Amarela","Amarelo escuro","Azul metálica","Verde metálica","Rosa metálica","Quadrada rosa clara","Quadrada lilás","Quadrada azul clara","Quadrada branca"]}]},
+ {id:"cabelo",nome:"Acessórios de Cabelo",semCores:true,opcoesAntes:true,capa:"acessorios-cabelo-capa.jpg",desc:"Laços de fitas, presilhas e tic-tacs.",
+  opcoes:[{nome:"Modelo",itens:["Laços de fita","Presilhas","Tic-tacs"]},
+   {nome:"Laços de fita",ajuda:"Escolha como você quer.",mostrarSe:{seOp:0,valores:["Laços de fita"]},itens:["Uma unidade","Kits promocionais"]},
+   {nome:"Laços escolhidos",multi:true,ajuda:"Clique nos laços que você quer encomendar. Pode escolher quantos quiser.",mostrarSe:{seOp:1,valores:["Uma unidade"]},
+    imagens:{"Laço azul com morango":"laco-azul-morango.jpg","Laço verde-água com conchinha":"laco-agua-concha.jpg","Laço branco de poá":"laco-branco-poa.jpg","Laço verde-água com coração":"laco-agua-coracao.jpg"},
+    itens:["Laço azul com morango","Laço verde-água com conchinha","Laço branco de poá","Laço verde-água com coração"]},
+   {nome:"Tic-tac",ajuda:"Escolha como você quer.",mostrarSe:{seOp:0,valores:["Tic-tacs"]},itens:["Uma unidade","Kits promocionais"]},
+   {nome:"Tic-tacs escolhidos",multi:true,ajuda:"Clique nos tic-tacs que você quer encomendar. Pode escolher quantos quiser.",mostrarSe:{seOp:3,valores:["Uma unidade"]},
+    imagens:{"Tic-tac laço rosa":"tictac-laco-rosa.jpg","Tic-tac florzinha pink com glitter":"tictac-flor-pink-glitter.jpg","Tic-tac estrela amarela":"tictac-estrela-amarela.jpg","Tic-tac conchinha branca":"tictac-concha-branca.jpg","Tic-tac conchinha lilás":"tictac-concha-lilas.jpg","Tic-tac florzinha azul":"tictac-flor-azul.jpg","Tic-tac florzinha verde":"tictac-flor-verde.jpg","Tic-tac coração listrado":"tictac-coracao-listrado.jpg","Tic-tac conchinha verde":"tictac-concha-verde.jpg","Tic-tac estrela no preto":"tictac-estrela-preto.jpg","Tic-tac coração sorridente":"tictac-coracao-sorriso.jpg"},
+    itens:["Tic-tac laço rosa","Tic-tac florzinha pink com glitter","Tic-tac estrela amarela","Tic-tac conchinha branca","Tic-tac conchinha lilás","Tic-tac florzinha azul","Tic-tac florzinha verde","Tic-tac coração listrado","Tic-tac conchinha verde","Tic-tac estrela no preto","Tic-tac coração sorridente"]},
+   {nome:"Kits de tic-tacs escolhidos",multi:true,ajuda:"Clique nos kits que você quer encomendar. Pode escolher quantos quiser.",mostrarSe:{seOp:3,valores:["Kits promocionais"]},
+    imagens:{"Kit 2 conchinhas (branca e lilás)":"kit-conchas-branca-lilas.jpg","Kit estrela amarela e florzinha azul":"kit-estrela-flor-azul.jpg","Kit florzinhas azul e verde":"kit-flores-azul-verde.jpg","Kit coração listrado e conchinha verde":"kit-coracao-concha-verde.jpg","Kit conchinha verde e florzinha verde":"kit-concha-flor-verde.jpg","Kit coração listrado e florzinha verde":"kit-coracao-flor-verde.jpg","Kit coração e estrela no preto":"kit-coracao-estrela-preto.jpg","Kit 3: conchinhas e estrela":"kit-trio-conchas-estrela.jpg","Kit 3: coração, florzinha e conchinha":"kit-trio-coracao-flor-concha.jpg","Kit 4: florzinha, conchinhas e estrela":"kit-quatro-flor-conchas-estrela.jpg"},
+    itens:["Kit 2 conchinhas (branca e lilás)","Kit estrela amarela e florzinha azul","Kit florzinhas azul e verde","Kit coração listrado e conchinha verde","Kit conchinha verde e florzinha verde","Kit coração listrado e florzinha verde","Kit coração e estrela no preto","Kit 3: conchinhas e estrela","Kit 3: coração, florzinha e conchinha","Kit 4: florzinha, conchinhas e estrela"]},
+   {nome:"Presilhas escolhidas",multi:true,ajuda:"Clique nas presilhas que você quer encomendar. Pode escolher quantas quiser.",mostrarSe:{seOp:0,valores:["Presilhas"]},
+    imagens:{"Presilha flor pérola e flor lilás":"presilha-flores-perola-lilas.jpg","Presilha florzinhas coloridas":"presilha-florzinhas-candy.jpg","Presilha borboletas":"presilha-borboletas.jpg","Presilha estrelinhas arco-íris":"presilha-estrelinhas.jpg","Presilha coroas":"presilha-coroas.jpg","Presilha flor, borboleta e coração":"presilha-flor-borboleta-coracao.jpg","Presilha pompons com estrelinha":"presilha-pompons.jpg","Presilha corações e borboleta":"presilha-coracoes-borboleta.jpg","Presilha estrela-do-mar e estrela":"presilha-estrela-do-mar.jpg","Presilha azul com balinha":"presilha-bala-azul.jpg"},
+    itens:["Presilha flor pérola e flor lilás","Presilha florzinhas coloridas","Presilha borboletas","Presilha estrelinhas arco-íris","Presilha coroas","Presilha flor, borboleta e coração","Presilha pompons com estrelinha","Presilha corações e borboleta","Presilha estrela-do-mar e estrela","Presilha azul com balinha"]},
+   {nome:"Kits de laços escolhidos",multi:true,ajuda:"Clique nos kits que você quer encomendar. Pode escolher quantos quiser.",mostrarSe:{seOp:1,valores:["Kits promocionais"]},
+    imagens:{"Kit 2 laços verde-água (coração e conchinha)":"kit-lacos-agua.jpg","Kit laço azul com morango e laço branco de poá":"kit-lacos-morango-poa.jpg"},
+    itens:["Kit 2 laços verde-água (coração e conchinha)","Kit laço azul com morango e laço branco de poá"]}]},
+ {id:"pulseiras",nome:"Pulseiras",opcoesAntes:true,passos:true,coresEsperam:[0,1,2],semCoresSe:[{op:0,valor:"Pulseira de elástico"},{op:0,valor:"Pulseira de miçangas"},{op:1,valor:"Com miçangas contornadas"},{op:1,valor:"Com poucas miçangas"},{op:1,valor:"Com muitas miçangas"}],capa:"pulseiras-capa.jpg",desc:"Pulseiras de miçangas, reguláveis e de elástico, em várias cores.",
+  opcoes:[{nome:"Modelo",ordem:1,itens:["Pulseira de miçangas","Pulseira regulável","Pulseira de elástico"],fotos:{"Pulseira de miçangas":"img:pulseira-micangas.jpg","Pulseira regulável":"img:pulseira-regulavel.jpg","Pulseira de elástico":"img:pulseira-elastico.jpg"}},{nome:"Tipo da pulseira regulável",ordem:2,ajuda:"Escolha como você quer a sua pulseira regulável.",mostrarSe:{seOp:0,valores:["Pulseira regulável"]},fotos:{"Com poucas miçangas":"img:regulavel-poucas.jpg","Com muitas miçangas":"img:regulavel-muitas.jpg","Com miçangas contornadas":"img:regulavel-contornadas.jpg"},itens:["Com poucas miçangas","Com muitas miçangas","Com miçangas contornadas"]},{nome:"Tamanho",ordem:3,esperar:[0,1],itens:["Infantil","Médio","Adulto"]},
+   {nome:"Miçangas",ordem:4,esperar:[1,2],ajuda:"Escolha a miçanga: toque na bolinha da miçanga que você quer. Escolha apenas uma.",multiSe:{seOp:0,valores:["Pulseira de miçangas"]},porTamanho:{op:0,"Pulseira de miçangas":{max:12,contas:[1,2,3,4,6,12]}},ajudaMax:"Escolha as miçangas: toque nas bolinhas que você quer. A ordem em que você tocar será a ordem das miçangas na pulseira.",mostrarSe:[{seOp:1,valores:["Com miçangas contornadas","Com poucas miçangas","Com muitas miçangas"]},{seOp:0,valores:["Pulseira de miçangas"]}],bolinhas:{"Pérola":"radial-gradient(circle at 35% 30%,#fff 0 15%,#f3e9e2 45%,#d9c7bd 100%)","Prata":"radial-gradient(circle at 35% 30%,#fff 0 8%,#c9ccd2 45%,#333 130%)","Dourada":"radial-gradient(circle at 35% 30%,#fff 0 8%,#d9a93a 45%,#333 130%)","Rosa transparente":"linear-gradient(rgba(255,110,170,.5),rgba(255,110,170,.5)),conic-gradient(#d9d9de 25%,#fff 0 50%,#d9d9de 0 75%,#fff 0) 0 0/14px 14px","Vermelha metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#d4202f 45%,#333 130%)","Branca":"#f8f7f4","Verde":"#3cc35a","Azul claro":"#9fd3f5","Azul escuro":"#1d3a8a","Rosa pink":"#ff3d9a","Rosa claro":"#f9c6d9","Amarela":"#f6dd2a","Amarelo escuro":"#e0a816","Azul metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#3a7bd5 45%,#333 130%)","Verde metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#2fae5a 45%,#333 130%)","Rosa metálica":"radial-gradient(circle at 35% 30%,#fff 0 8%,#e8579b 45%,#333 130%)","Quadrada rosa clara":"#f9c6d9","Quadrada lilás":"#c9a6ec","Quadrada azul clara":"#a9d4f5","Quadrada branca":"#f8f7f4"},itens:["Pérola","Prata","Dourada","Rosa transparente","Vermelha metálica","Branca","Verde","Azul claro","Azul escuro","Rosa pink","Rosa claro","Amarela","Amarelo escuro","Azul metálica","Verde metálica","Rosa metálica","Quadrada rosa clara","Quadrada lilás","Quadrada azul clara","Quadrada branca"]},
+   {nome:"Detalhe",ordem:7,esperar:[1,2,3,8,9],ajuda:"Você quer a pulseira com detalhe ou sem detalhe?",notaSe:[{regras:[{1:["Com miçangas contornadas","Com poucas miçangas","Com muitas miçangas"]}],texto:"Atenção: o detalhe são miçangas que ficam no meio da pulseira, trazendo destaque."}],mostrarSe:{seOp:1,valores:["Com miçangas contornadas","Com poucas miçangas","Com muitas miçangas"]},itens:["Com detalhe","Sem detalhe"]},
+   {nome:"Modelo do detalhe",ordem:8,notaFim:[{regras:[{0:["Pulseira de miçangas"]}],texto:"usaremos uma mini bolinha branca para separar as miçangas do detalhe, para que a pulseira fique mais bonita."}],opcionalSe:{seOp:0,valores:["Pulseira de miçangas"]},restringe:{seOp:0,valor:"Pulseira regulável",permitidos:["Maçãzinha","Coraçãozinho","Florzinha","Concha","Estrela-do-mar","Letras"],aviso:"Escolha o desenho do detalhe."},notaSe:[{regras:[{0:["Pulseira de miçangas"]}],texto:"Atenção: o detalhe é opcional. São miçangas que ficam no meio da pulseira, trazendo destaque."}],ajuda:"Escolha o desenho do detalhe.",campo:{quando:"Letras",label:"Qual letra você quer?",ph:"A",max:1,letras:true,obrig:true},esperar:[2,3,8,9],mostrarSe:[{seOp:4,valores:["Com detalhe"]},{seOp:0,valores:["Pulseira de miçangas"]}],
+    itens:["Coraçãozinho","Estrelinha","Florzinha","Maçãzinha","Concha","Estrela-do-mar","Letras"]},
+   {nome:"Cor do detalhe",ordem:9,ajuda:"Toque na cor que você quer.",mostrarSe:{seOp:5,valores:["Maçãzinha","Coraçãozinho","Florzinha","Concha","Estrela-do-mar","Estrelinha"]},bolinhas:{"Vermelho":"#d22b3a","Laranja":"#ff8a3d","Azul transparente":"linear-gradient(rgba(60,140,230,.45),rgba(60,140,230,.45)),conic-gradient(#d9d9de 25%,#fff 0 50%,#d9d9de 0 75%,#fff 0) 0 0/14px 14px","Branco":"#f8f7f4","Rosa":"#f48fb6","Roxo":"#7b3fb5","Azul":"#3d86e0","Verde":"#3cc35a","Rosa escuro":"#e2337f","Rosa claro":"#f9c6d9","Lilás":"#c9a6ec","Amarelo":"#f6dd2a"},itens:[],depende:{ops:[5],itens:{"Maçãzinha":["Branco","Rosa","Roxo","Azul","Verde"],"Coraçãozinho":["Roxo","Branco","Rosa escuro","Rosa claro","Verde","Lilás"],"Florzinha":["Verde","Amarelo"],"Estrelinha":["Rosa","Rosa escuro","Azul","Vermelho","Laranja","Roxo"],"Concha":["Azul","Azul transparente"],"Estrela-do-mar":["Azul","Azul transparente"]}}},
+   {nome:"Tipo das letras",ordem:10,ajuda:"Escolha como você quer as letras.",mostrarSe:{seOp:5,valores:["Letras"]},itens:["Letras coloridas","Letras preta e branca"]},
+   {nome:"Miçanga semi-principal",ordem:5,esperar:[3],ajuda:"Escolha a miçanga semi-principal.",mostrarSe:{seOp:1,valores:["Com poucas miçangas","Com muitas miçangas"]},notaAbaixo:true,
+    notaSe:[{regras:[{8:["Redonda com coração dourado"]}],texto:"Atenção: essa miçanga é branca com um coração dourado no meio."}],
+    itens:["Sorrisinho redondo","Sorrisinho quadrado","Trevo de 3 folhas","Redonda com coração dourado","Miçanga de coração"]},
+   {nome:"Cor da semi-principal",ordem:6,ajuda:"Toque na cor que você quer.",mostrarSe:{seOp:8,valores:["Sorrisinho redondo","Sorrisinho quadrado","Trevo de 3 folhas","Miçanga de coração"]},bolinhas:{"Verde-água":"#8fd8d2","Laranja":"#ff8a3d","Verde":"#3cc35a","Amarelo":"#f6dd2a","Rosa":"#f48fb6","Roxo":"#7b3fb5","Vermelho":"#d22b3a","Azul":"#3d86e0","Rosa magenta":"#d1207d"},itens:[],
+    depende:{ops:[8],itens:{"Sorrisinho redondo":["Laranja","Verde","Amarelo","Rosa","Roxo"],"Sorrisinho quadrado":["Vermelho","Rosa","Laranja","Verde","Azul"],"Trevo de 3 folhas":["Rosa","Vermelho","Laranja","Amarelo","Verde","Azul","Rosa magenta"],"Miçanga de coração":["Rosa","Verde-água"]}}},
+   {nome:"Cores dos elásticos",ordem:11,esperar:[0,2],multi:true,ajuda:"Toque nas cores que você quer. Pode escolher quantas quiser.",mostrarSe:{seOp:0,valores:["Pulseira de elástico"]},
+    notaSe:[{regras:[{0:["Pulseira de elástico"]}],texto:"Atenção: a pulseira leva 20 elásticos, e as cores escolhidas vão se alternando. Se você escolher todas as cores, a pulseira terá 17 elásticos, um de cada cor. Se o número de cores não fechar certinho em 20, a pulseira infantil terá um pouco menos de elásticos e a adulta, um pouco mais."}],
+    bolinhas:{"Pink":"#ff4f9a","Rosa claro":"#f8bcd6","Branco":"#f6f4f0","Amarelo":"#f4e21e","Vermelho":"#d81f22","Azul":"#1f8fd6","Azul bebê":"#a9d4f5","Lilás":"#cdb8ec","Laranja":"#ff7d1a","Laranja claro":"#fbb02e","Verde":"#7bea3a","Verde-água":"#9fd8cf","Rosa e branco":"linear-gradient(135deg,#ff4f9a 50%,#f6f4f0 50%)","Rosa e verde":"linear-gradient(135deg,#ff4f9a 50%,#7bea3a 50%)","Rosa e amarelo":"linear-gradient(135deg,#ff4f9a 50%,#f4e21e 50%)","Roxo e branco":"linear-gradient(135deg,#9a3fd0 50%,#f6f4f0 50%)","Amarelo e roxo":"linear-gradient(135deg,#f4e21e 50%,#9a3fd0 50%)"},itens:["Pink","Rosa claro","Branco","Amarelo","Vermelho","Azul","Azul bebê","Lilás","Laranja","Laranja claro","Verde","Verde-água","Rosa e branco","Rosa e verde","Rosa e amarelo","Roxo e branco","Amarelo e roxo"]},
+   {nome:"Detalhes",esperar:[0,1,2],depois:true,escondeSe:[{seOp:0,valores:["Pulseira de elástico","Pulseira de miçangas"]},{seOp:1,valores:["Com miçangas contornadas","Com poucas miçangas","Com muitas miçangas"]}],opcional:true,multi:true,ajuda:"Escolha, se quiser.",itens:["Com nome em letrinhas","Com pingente"]}]},
+ {id:"imas",nome:"Ímãs de Geladeira",opcoesAntes:true,aviso:{titulo:"Escolha o desenho e depois as cores.",texto:"Por exemplo, o desenho, um morango, e as cores, vermelho e verde. Assim a MariBela faz o morango vermelho e as folhinhas verdes."},capa:"imas-hama-beads.jpg",desc:"Arte em miçanga (Hama Beads): corações, flores, borboletas, morangos e laços.",
+  livre:[{nome:"Desenho",label:"Qual desenho você quer?",ph:"Ex.: um morango"}],
+  coresLivres:[["Preto","#1c1a1b"],["Cinza","#9a9ca1"],["Branco","#f8f7f4"],["Transparente","rgba(205,220,235,.35)"],
+   ["Marrom escuro","#4a2c1d"],["Marrom claro","#9a6640"],["Marrom bem clarinho","#d2b48c"],["Bege","#e8d6b9"],
+   ["Vermelho","#c8102e"],["Salmão","#fa9b85"],["Laranja salmão","#ff7f50"],["Rosa claro","#f9c6d9"],["Rosa","#f48fb6"],["Rosa pink","#ff3d9a"],
+   ["Amarelo bebê","#fbeea0"],["Amarelo laranja","#f9b21c"],["Amarelo transparente","rgba(250,215,30,.55)"],["Laranja transparente","rgba(255,115,25,.55)"],
+   ["Verde claro","#a6e36b"],["Verde escuro","#1f6b35"],["Verde piscina","#3fd0c9"],["Verde transparente","rgba(50,185,85,.5)"],
+   ["Azul bebê","#a9d4f5"],["Azul","#2f7fd8"],["Azul escuro","#1d3a8a"],["Azul transparente","rgba(40,125,230,.5)"],
+   ["Lilás claro","#dccaf2"],["Lilás","#b48ee0"],["Roxo","#5b2d91"],["Roxo magenta","#a3238f"]],
+  opcoes:[]},
+ {id:"squishy",nome:"Squishy",paletaUnica:true,opcoesAntes:true,umaCorSe:[{0:["Pequeno"]},{0:["Médio"],2:["Donut","Donut de gatinho","Queijo"]},],ateDuasSe:[{0:["Grande","Médio"],2:["Patinha"]}],duasCoresSe:[{0:["Grande"],2:["Biscoito Oreo"]},{0:["Médio"],2:["Sorvete"]}],partesSe:[{regras:[{2:["Patinha"]}],partes:["Cor da patinha (pelo)","Cor das unhinhas"],dica:"Primeiro a cor da patinha, depois a cor das unhinhas. Pode ser a mesma cor nas duas."},{regras:[{2:["Sorvete"]}],partes:["Cor do sorvete","Cor da casquinha"],dica:"Primeiro a cor do sorvete, depois a cor da casquinha."},{regras:[{2:["Biscoito Oreo"]}],partes:["Cor do biscoito","Cor do recheio"],dica:"Primeiro a cor do biscoito, depois a cor do recheio."}],semCoresSe:{op:1,valor:"Squishy pronto (cor do ateliê)"},capa:"squishy.jpg",desc:"Miniaturas macias e divertidas para apertar.",
+  opcoes:[{nome:"Tamanho",itens:["Pequeno","Médio","Grande"]},{nome:"Tipo",ajuda:"Escolha como você quer o squishy pequeno.",mostrarSe:{seOp:0,valores:["Pequeno"]},itens:["Squishy personalizado (você escolhe a cor)","Squishy pronto (cor do ateliê)"]},{nome:"Formato",ajuda:"Escolha primeiro o tamanho para ver os formatos.",itens:[],depende:{ops:[0,1],itens:{"Médio":["Donut","Donut de gatinho","Patinha","Sorvete","Queijo"],"Grande":["Patinha","Biscoito Oreo"],"Pequeno|Squishy personalizado (você escolhe a cor)":["Croissant","Bolo","Peixinho","Pão","Manga","Biscoito"],"Pequeno|Squishy pronto (cor do ateliê)":["Ovelha","Leãozinho","Ursinho","Cachorrinho","Larva","Estrela-do-mar","Peixe"]}},notas:{seOp:1,valor:"Squishy pronto (cor do ateliê)",cores:{"Ovelha":"azul","Leãozinho":"vermelha","Ursinho":"rosa","Cachorrinho":"laranja","Larva":"rosa","Estrela-do-mar":"amarela","Peixe":"salmão"}}},{nome:"Brilho no escuro",opcional:true,depois:true,semCores:{cores:["Preto","Branco"],aviso:"Squishy com preto ou branco não tem brilho no escuro."},escondeSe:{seOp:1,valores:["Squishy pronto (cor do ateliê)"]},ajuda:"Opcional: escolha se quiser.",itens:["Brilha no escuro","Não brilha no escuro"]},{nome:"Cor do brilho",depois:true,multi:true,notaSe:[{regras:[{2:["Sorvete"]}],texto:"Atenção: se escolher só o verde neon, a casquinha vai brilhar. Se escolher só o azul neon, o sorvete vai brilhar. Para o sorvete e a casquinha brilharem, escolha as duas cores de brilho."},{regras:[{2:["Patinha"]}],texto:"Atenção: se escolher só o azul neon, as unhinhas vão brilhar. Se escolher só o verde neon, o pelo vai brilhar. Para o pelo e as unhinhas brilharem, escolha as duas cores de brilho."},{regras:[{2:["Biscoito Oreo"]}],texto:"Atenção: se escolher só o azul neon, o biscoito vai brilhar. Se escolher só o verde neon, o recheio vai brilhar. Para o biscoito e o recheio brilharem, escolha as duas cores de brilho."}],ajuda:"Escolha o brilho azul neon, verde neon ou os dois.",unicoSe:{regras:[{0:["Pequeno"]},{0:["Médio"],2:["Donut","Donut de gatinho","Queijo"]}],ajuda:"Escolha só uma cor de brilho: azul neon ou verde neon."},mostrarSe:{seOp:3,valores:["Brilha no escuro"]},itens:["Azul neon","Verde neon"]}]}
+];
+
+/* ================= FOTOS DE TRABALHOS JÁ FEITOS =================
+   Aparecem como exemplos na página de cada tipo (não são vendidas prontas).
+   Para incluir uma foto, copie uma linha e troque os dados. */
+const FOTOS = [
+ {id:"b-est-pink",cat:"brincos",nome:"Estrelinha Pink",img:"brinco-estrela-pink.jpg",desc:"Estrelinha com olhinhos de coração e sorriso, em pink vibrante."},
+ {id:"b-est-rosa",cat:"brincos",nome:"Estrelinha Rosa Degradê",img:"brinco-estrela-rosa.jpg",desc:"Estrelinha com carinha em degradê de rosa para pêssego."},
+ {id:"b-est-menta",cat:"brincos",nome:"Estrelinha Menta",img:"brinco-estrela-menta.jpg",desc:"Estrelinha com carinha em verde menta."},
+ {id:"b-est-verde",cat:"brincos",nome:"Estrelinha Verde",img:"brinco-estrela-verde.jpg",desc:"Estrelinha com olhinhos de coração em verde limão."},
+ {id:"b-est-amarela",cat:"brincos",nome:"Estrelinha Amarela",img:"brinco-estrela-amarela.jpg",desc:"Estrelinha com carinha em amarelo, com reflexo rosado."},
+ {id:"b-est-perola",cat:"brincos",nome:"Estrelinha Pérola",img:"brinco-estrela-perola.jpg",desc:"Estrelinha com carinha em tom pérola, combina com tudo."},
+ {id:"b-bol-pink",cat:"brincos",nome:"Bolinha Pink",img:"brinco-bolinha-pink.jpg",desc:"Bolinha pink com brilho suave."},
+ {id:"b-bol-amarela",cat:"brincos",nome:"Bolinha Amarela",img:"brinco-bolinha-amarela.jpg",desc:"Bolinha amarela translúcida, alegre e levinha."},
+ {id:"b-bol-pessego",cat:"brincos",nome:"Bolinha Pêssego",img:"brinco-bolinha-pessego.jpg",desc:"Bolinha em tom pêssego com efeito leitoso."},
+ {id:"b-bol-agua",cat:"brincos",nome:"Bolinha Verde-água",img:"brinco-bolinha-verde-agua.jpg",desc:"Bolinha verde-água com detalhe de miçanga transparente."},
+ {id:"b-perola",cat:"brincos",nome:"Pérola Branca",img:"brinco-perola-branca.jpg",desc:"Pérola branca clássica."},
+ {id:"b-perola-verde",cat:"brincos",nome:"Pérola Verde",img:"brinco-perola-verde.jpg",desc:"Pérola verde clarinha com gancho transparente."},
+ {id:"caneta-pompom",cat:"canetas",nome:"Caneta Pompom Arco-íris",img:"caneta-pompom.jpg",desc:"Fita pink, buquê de pompons coloridos, lacinho e apliques."},
+ {id:"strap-arco",cat:"strap",nome:"Fone Strap Arco-íris",img:"fone-strap-arco-iris.jpg",desc:"Miçangas, pérolas e florzinhas em degradê arco-íris."},
+ {id:"cabelo-kit",cat:"cabelo",nome:"Laços de fitas, presilhas e tic-tacs",img:"acessorios-cabelo.jpg",desc:"Laço de fita azul, presilha pink e tic-tac com pompons."},
+ {id:"imas-hama",cat:"imas",nome:"Ímãs de Miçanga",img:"imas-hama-beads.jpg",desc:"Coração, flor, borboleta, morango e laço."},
+ {id:"pulseira-micangas",cat:"pulseiras",modelo:"Pulseira de miçangas",nome:"Pulseira de miçangas",img:"pulseira-micangas.jpg",desc:"Miçangas branca, rosa pérola, pink e azul bebê, com estrelinha rosa entre dois corações prateados."},
+ {id:"pulseira-regulavel",cat:"pulseiras",modelo:"Pulseira regulável",nome:"Pulseira regulável",img:"pulseira-regulavel.jpg",desc:"Cordão branco com nó de correr, miçangas coloridas e conchinha azul no centro."},
+ {id:"pulseira-elastico",cat:"pulseiras",modelo:"Pulseira de elástico",nome:"Pulseira de elástico",img:"pulseira-elastico.jpg",desc:"Elastiquinhos coloridos trançados em arco-íris pastel."},
+ {id:"pulseiras-micangas-varias",cat:"pulseiras",modelo:"Pulseira de miçangas",soModelo:true,nome:"Pulseiras de miçangas",img:"pulseiras-micangas-varias.jpg",desc:"Várias pulseiras de miçangas: lilás com pingente, branca, pérolas, \"AMOR\" com florzinhas, dourada e mais."},
+ {id:"pulseiras-regulaveis-varias",cat:"pulseiras",modelo:"Pulseira regulável",soModelo:true,nome:"Pulseiras reguláveis",img:"pulseiras-regulaveis-varias.jpg",desc:"Pulseiras reguláveis de cordão: com florzinha e corações, com conchinha e uma dourada com pérolas."},
+ {id:"pulseiras-elastico-varias",cat:"pulseiras",modelo:"Pulseira de elástico",soModelo:true,nome:"Pulseiras de elástico",img:"pulseiras-elastico-varias.jpg",desc:"Sete pulseiras de elastiquinhos trançados em várias combinações de cores."},
+ {id:"squishy",cat:"squishy",nome:"Squishy Fofinhos",img:"squishy.jpg",desc:"Ursinho, gatinho, patinha e sorvete."}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const getCat=id=>CATS.find(c=>c.id===id);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)};
+const bolhas=cores=>cores.map(c=>`<i style="background:${COR[c]||"#ddd"}" title="${esc(c)}"></i>`).join("");
+const pulseiraSVG=`<svg viewBox="0 0 200 220" aria-hidden="true"><rect width="200" height="220" fill="#f6e6f7"/>${Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,x=100+62*Math.cos(a),y=112+46*Math.sin(a),c=["#ff3d8b","#ff9a3c","#f2ea3a","#a6e36b","#a9d8f5","#c9a6ec"][i%6];return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${c}"/><circle cx="${(x-4).toFixed(1)}" cy="${(y-4).toFixed(1)}" r="3.5" fill="#fff" opacity=".6"/>`}).join("")}</svg>`;
+const DESENHOS={
+ regulavel:`<svg viewBox="0 0 320 200" role="img" aria-label="Desenho de pulseira regulável"><rect width="320" height="200" fill="#f6e6f7"/><path d="M60 70 C60 175 260 175 260 70" fill="none" stroke="#c98a5a" stroke-width="5" stroke-linecap="round"/><path d="M60 70 C70 40 120 34 145 40 M260 70 C250 40 200 34 175 40" fill="none" stroke="#c98a5a" stroke-width="5" stroke-linecap="round"/><rect x="138" y="28" width="44" height="24" rx="8" fill="#a8693e"/><path d="M144 34h32M144 40h32M144 46h32" stroke="#8a5530" stroke-width="2"/><path d="M150 52 L140 88 M170 52 L180 88" stroke="#c98a5a" stroke-width="4" stroke-linecap="round"/><circle cx="140" cy="92" r="6" fill="#e2338b"/><circle cx="180" cy="92" r="6" fill="#e2338b"/>${[0.3,0.4,0.5,0.6,0.7].map((t,i)=>{const x=(1-t)**3*60+3*(1-t)**2*t*60+3*(1-t)*t*t*260+t**3*260,y=(1-t)**3*70+3*(1-t)**2*t*175+3*(1-t)*t*t*175+t**3*70;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===2?13:10}" fill="${["#c9a6ec","#ff3d8b","#f4efe9","#ff3d8b","#c9a6ec"][i]}" stroke="#fff" stroke-width="2"/>`}).join("")}<text x="160" y="190" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#7b5a86">Fecho de correr: ajusta no pulso</text></svg>`,
+ elastico:`<svg viewBox="0 0 320 200" role="img" aria-label="Desenho de pulseira de elástico"><rect width="320" height="200" fill="#f6e6f7"/><ellipse cx="160" cy="98" rx="92" ry="62" fill="none" stroke="#d8c8e8" stroke-width="2" stroke-dasharray="3 3"/>${Array.from({length:22},(_,i)=>{const a=i/22*Math.PI*2,x=160+92*Math.cos(a),y=98+62*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${["#ff3d8b","#f7a8cb","#c9a6ec","#a9d8f5","#9fe3cf","#f2ea3a"][i%6]}"/><circle cx="${(x-3.5).toFixed(1)}" cy="${(y-3.5).toFixed(1)}" r="3" fill="#fff" opacity=".7"/>`}).join("")}<text x="160" y="190" text-anchor="middle" font-family="Nunito,sans-serif" font-size="12" fill="#7b5a86">Elástico: estica para vestir</text></svg>`};
+const fotoModelo=f=>f.startsWith("img:")?`<img src="img/${esc(f.slice(4))}" alt="">`:DESENHOS[f.slice(4)]||"";
+const capa=c=>c.capa?`<img src="img/${esc(c.capa)}" alt="" loading="lazy">`:pulseiraSVG;
+
+$("#contato").textContent=[WHATSAPP&&("WhatsApp: +"+WHATSAPP),INSTAGRAM&&("Instagram: @"+INSTAGRAM)].filter(Boolean).join(" · ")||"Pedidos pelo WhatsApp e Instagram";
+
+/* catálogo da página inicial */
+$("#cats").innerHTML=CATS.map(c=>{
+  return `<a class="cat" href="#c-${c.id}"><div class="ph">${capa(c)}</div><div class="lb"><div><h3>${esc(c.nome)}</h3><small>Sob encomenda</small></div><span class="arrow" aria-hidden="true">→</span></div></a>`}).join("");
+
+/* página de cada tipo */
+let enc={};
+function showCat(id){
+  const c=getCat(id);const lista=FOTOS.filter(p=>p.cat===id);
+  $("#cCrumb").textContent=c.nome;
+  $("#cTitle").textContent=c.nome+" sob encomenda";
+  $("#cDesc").textContent=c.desc+(c.paletaUnica?" Escolha o tamanho, o formato e as cores, e a MariBela faz para você.":c.semCores?" Escolha o modelo e clique no que você quer encomendar.":c.livre?" Escreva o desenho, escolha as cores, e a MariBela faz para você.":c.modelos?" Escolha o modelo e a cor, e a MariBela faz para você.":c.fitas?" Escolha a cor da fita e os detalhes, e a MariBela faz para você.":" Escolha a paleta, as cores e o modelo, e a MariBela faz para você.");
+  const sub=$("#sub");
+  enc={cat:id,paleta:null,cores:[],op:{},mic:{},modelo:null};
+  sub.innerHTML=`<div class="enc"><form class="panel${c.paletaUnica?" bolas":""}" id="encF">${c.aviso?`<div class="aviso" style="order:-2"><strong>${esc(c.aviso.titulo)}</strong><p>${esc(c.aviso.texto)}</p></div>`:""}
+    ${c.semCores?"":c.livre?c.livre.map((f,i)=>`<div><label for="livre${i}" style="font-family:'Baloo 2',sans-serif;font-size:22px;color:var(--purple)">${esc(f.label)}</label><input class="field" id="livre${i}" maxlength="120" placeholder="${esc(f.ph)}"></div>`).join("")+(c.coresLivres?`<div><h3 id="clT">Quais cores você quer?</h3><p class="hint" style="margin:-4px 0 14px">Toque nas bolinhas. Pode escolher mais de uma.</p><div class="fitas" role="group" aria-labelledby="clT">${c.coresLivres.map(([n,h])=>`<button type="button" class="fita" data-multi="1" aria-pressed="false" data-fita="${esc(n)}" data-hex="${h}"><i ${/transparente/i.test(n)?`class="tr" style="--c:${h}"`:`style="background:${h}"`}></i><span>${esc(n)}</span></button>`).join("")}</div></div>`:""):c.modelos?`<div><h3>Escolha o modelo</h3><div class="chips">${c.modelos.map((m,i)=>`<button type="button" class="chip" data-modelo="${i}" aria-pressed="false">${esc(m.nome)}</button>`).join("")}</div></div>
+    <div id="modBox" hidden><h3 id="modT">Escolha a cor</h3><p class="hint" style="margin:-4px 0 14px">Toque na bolinha da cor.</p><div class="fitas" role="radiogroup" aria-labelledby="modT" id="modCores"></div></div>`:c.fitas?`<div><h3>${esc(c.corUnica)}</h3><p class="hint" style="margin:-4px 0 14px">Toque na bolinha da cor. Escolha apenas uma.</p><div class="fitas" role="radiogroup" aria-label="${esc(c.corUnica)}">${c.fitas.map(([n,h])=>`<button type="button" class="fita" role="radio" aria-checked="false" data-fita="${esc(n)}" data-hex="${h}"><i style="background:${h}"></i><span>${esc(n)}</span></button>`).join("")}</div></div>`:`    <div id="palBlock"><h3>Escolha a paleta</h3><div class="pals">${PALETAS.map((p,i)=>p.oculta||(c.semPaletas||[]).includes(p.nome)?"":`<button type="button" class="pal" data-pal="${i}" aria-pressed="false"><span class="sws">${bolhas(p.cores.map(x=>x[0]))}</span><strong>${esc(p.nome)}</strong><span>${esc(p.desc)}</span></button>`).join("")}</div>
+      <div class="chips" style="margin-top:12px"><button type="button" class="chip" id="outraBtn" aria-pressed="false">Quero outra combinação</button></div>
+      <div id="outraBox" hidden style="margin-top:12px"><label for="outraTxt">Quais cores?</label><input class="field" id="outraTxt" placeholder="Ex.: azul bebê com branco pérola"></div></div>
+    <div id="coresBox" hidden><h3 id="coresT">Escolha as cores</h3><p class="hint" id="coresH" style="margin:-4px 0 12px">${c.corUnica?"Escolha apenas uma cor.":"Pode escolher uma ou mais."}</p><div class="chips" id="coresChips"></div><div id="partesBox" hidden></div></div>`}
+    ${c.opcoes.map((o,k)=>`<div${o.ordem!=null?` style="order:${o.ordem-100}"`:c.opcoesAntes&&!o.depois?' style="order:-1"':""}${o.mostrarSe?" hidden":""}>${o.notaSe&&!o.notaAbaixo?`<p class="aviso" id="notaSe${k}" hidden style="margin:0 0 14px"></p>`:""}<h3>${esc(o.nome)}${o.opcional?' <small style="font:600 15px Nunito,sans-serif;color:var(--soft)">(opcional)</small>':""}</h3>${o.ajuda?`<p class="hint" id="ajuda${k}" style="margin:-4px 0 12px">${esc(o.ajuda)}</p>`:""}${o.fotos?`<div class="prev" id="prev${k}" hidden><div class="prevImg" id="prevImg${k}"></div><div class="prevTx"><strong id="prevN${k}"></strong><button type="button" class="btn alt" data-trocar="${k}">${k===0?"Trocar modelo":"Trocar"}</button></div></div>`:""}<div class="chips" data-op="${k}" ${o.direto?"hidden":""}>${o.itens.map(it=>o.bolinhas?`<button type="button" class="chip bola" data-v="${esc(it)}" aria-pressed="false"><i${/quadrad/i.test(it)?' class="sq"':""} style="background:${o.bolinhas[it]}"></i><span>${esc(it)}</span></button>`:o.imagens?`<button type="button" class="chip fotoOp" data-v="${esc(it)}" aria-pressed="false"><img src="img/${esc(o.imagens[it])}" alt=""><span>${esc(it)}</span></button>`:`<button type="button" class="chip" data-v="${esc(it)}" aria-pressed="false">${esc(it)}</button>`).join("")}</div>${o.notas?`<p class="aviso" id="nota${k}" hidden style="margin-top:12px"></p>`:""}${o.notaSe&&o.notaAbaixo?`<p class="aviso" id="notaSe${k}" hidden style="margin-top:12px"></p>`:""}${o.notaFim?`<p class="aviso" id="notaFim${k}" hidden style="margin-top:12px"></p>`:""}${o.campo?`<div id="campo${k}" hidden style="margin-top:12px;max-width:260px"><label for="campoIn${k}">${esc(o.campo.label)}</label><input class="field" id="campoIn${k}" maxlength="${o.campo.max||12}" ${o.campo.letras?'data-letras="1" autocomplete="off" style="text-transform:uppercase;max-width:90px;text-align:center;font-size:20px"':""} placeholder="${esc(o.campo.ph)}"></div>`:""}${o.micangas?`<div class="mic" id="mic${k}" ${o.direto?"":"hidden"} data-k="${k}"><div class="micH"><strong>Escolha até ${o.micangas.total} miçangas</strong><span id="micN">0 de ${o.micangas.total}</span></div><p class="hint" style="margin:0 0 10px">Pode ser de 1 a 4, e pode repetir: 2 estrelas e 2 flores, ou uma de cada.</p>${o.micangas.tipos.map(t=>`<div class="micR"><span>${esc(t)}</span><div class="qty"><button type="button" data-mic="${esc(t)}" data-d="-1" aria-label="Menos ${esc(t)}">−</button><output id="micC-${esc(t)}">0</output><button type="button" class="micMais" data-mic="${esc(t)}" data-d="1" aria-label="Mais ${esc(t)}">+</button></div></div>`).join("")}<div id="micLetraBox" hidden style="margin-top:10px"><label for="micLetra" id="micLetraL">Quais letras?</label><input class="field" id="micLetra" maxlength="0" autocomplete="off" autocapitalize="characters" placeholder="Ex.: A" style="text-transform:uppercase;letter-spacing:.2em"></div></div>`:""}</div>`).join("")}
+    <div class="two"><div><label for="eQtd">Quantidade</label><div class="qty"><button type="button" data-step="-1" aria-label="Menos">−</button><input id="eQtd" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-step="1" aria-label="Mais">+</button></div></div><div></div></div>
+    <div><label for="eObs">Observações (opcional)</label><textarea class="field" id="eObs" placeholder="Ex.: nome para a pulseira, tema da festa, se é para presente…"></textarea></div>
+    <p class="hint" id="eErr" role="alert"></p>
+    <button class="btn" type="submit">Colocar encomenda na sacolinha</button>
+  </form>
+  <aside class="side"><h3>Como funciona a encomenda</h3><ul><li>${c.paletaUnica?"Escolha o tamanho, o formato e depois as cores nas bolinhas.":c.semCores?"Escolha o modelo e clique na foto do que você quer.":c.livre?"Escreva o desenho e toque nas cores que você quer.":c.modelos?"Escolha o modelo e depois a cor dele.":c.fitas?"Escolha a cor da fita entre as que temos disponíveis.":"Escolha a paleta (pastel, neon ou tons fortes) e depois as cores."}</li><li>Valor e prazo são combinados com a MariBela pela mensagem.</li><li>Dá para juntar encomendas de vários tipos no mesmo pedido.</li></ul>${c.capa?`<img src="img/${esc(c.capa)}" alt="Exemplo de ${esc(c.nome.toLowerCase())}">`:""}</aside></div>
+  <div id="galeria"></div>`;
+  drawGaleria();if($("#encF"))restricoes();
+}
+
+function drawMic(m){const tot=Object.values(enc.mic).reduce((a,b)=>a+b,0);
+  m.tipos.forEach(t=>{const el=document.getElementById("micC-"+t);if(el)el.textContent=enc.mic[t]||0});
+  $("#micN").textContent=tot+" de "+m.total;$("#micN").classList.toggle("ok",tot>0);
+  document.querySelectorAll(".micMais").forEach(b=>b.disabled=tot>=m.total);
+  {const nL=enc.mic.Letra||0,inp=$("#micLetra");$("#micLetraBox").hidden=!nL;inp.maxLength=nL;inp.disabled=!nL;
+    if(inp.value.length>nL)inp.value=inp.value.slice(0,nL);
+    $("#micLetraL").textContent=nL===1?"Qual letra? (1 letra)":"Quais letras? ("+nL+" letras)";inp.placeholder=nL===1?"Ex.: A":"Ex.: "+"ANABELA".slice(0,nL)}
+  const box=document.querySelector(".mic[data-k]"),o=getCat(enc.cat).opcoes[box.dataset.k];if(o.direto)enc.op[box.dataset.k]=tot>0?[o.micangas.quando]:undefined}
+const micTxt=m=>m.tipos.filter(t=>enc.mic[t]).map(t=>enc.mic[t]+" "+(enc.mic[t]>1?({Letra:"letras",Flor:"flores",Coração:"corações",Estrela:"estrelas"})[t]||t.toLowerCase():t.toLowerCase())+(t==="Letra"&&$("#micLetra").value.trim()?" ("+$("#micLetra").value.trim().toUpperCase()+")":"")).join(", ");
+/* rotas: #c-brincos (links antigos -prontos/-encomenda levam para a mesma página) */
+function route(){
+  const h=location.hash.slice(1);const m=h.match(/^c-([a-z]+)(?:-(?:prontos|encomenda))?$/);
+  document.querySelectorAll(".ov.on").forEach(fechar);
+  if(m&&getCat(m[1])){$("#home").hidden=true;$("#catv").hidden=false;showCat(m[1]);window.scrollTo(0,0);return}
+  $("#catv").hidden=true;$("#home").hidden=false;
+  const el=h&&document.getElementById(h);if(el&&h!=="inicio")el.scrollIntoView();else window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+/* janelas */
+const abrir=id=>{$(id).classList.add("on");document.body.style.overflow="hidden";$(id).querySelector(".x").focus()};
+function fechar(el){el.classList.remove("on");if(!document.querySelector(".ov.on"))document.body.style.overflow=""}
+document.querySelectorAll(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-close]"))fechar(o)}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".ov.on").forEach(fechar)});
+const qtd=el=>Math.max(1,parseInt(el.value)||1);
+
+/* cliques gerais */
+let atual=null;
+document.addEventListener("click",e=>{
+  const st=e.target.closest("[data-step]");if(st){const i=st.parentElement.querySelector("input");i.value=Math.max(1,qtd(i)+ +st.dataset.step);return}
+  const o=e.target.closest("[data-open]");if(o){atual=FOTOS.find(p=>p.id===o.dataset.open);if(!atual)return;
+    $("#pImg").src="img/"+atual.img;$("#pImg").alt=atual.nome;$("#pNome").textContent=atual.nome;$("#pDesc").textContent=atual.desc;
+    abrir("#pOv");return}
+  if(e.target.closest("#encF")&&$("#eErr"))$("#eErr").textContent="";
+  const pal=e.target.closest(".pal");if(pal){escolherPaleta(+pal.dataset.pal,true);return}
+
+  const mb=e.target.closest("[data-mic]");if(mb){const c=getCat(enc.cat),o=c.opcoes.find(x=>x.micangas),t=mb.dataset.mic,d=+mb.dataset.d;
+    const tot=Object.values(enc.mic).reduce((a,b)=>a+b,0);const v=(enc.mic[t]||0)+d;
+    if(v<0||(d>0&&tot>=o.micangas.total))return;enc.mic[t]=v;drawMic(o.micangas);return}
+  const md=e.target.closest("[data-modelo]");if(md){const m=getCat(enc.cat).modelos[+md.dataset.modelo];enc.modelo=m.nome;enc.cores=[];enc.hex=[];
+    document.querySelectorAll("[data-modelo]").forEach(b=>b.setAttribute("aria-pressed",b===md));
+    $("#modT").textContent="Cor da "+m.nome.toLowerCase().replace("estrelinha com carinha","estrelinha");
+    $("#modCores").innerHTML=m.cores.map(([n,h])=>`<button type="button" class="fita" role="radio" aria-checked="false" data-fita="${esc(n)}" data-hex="${h}"><i style="background:${h}"></i><span>${esc(n)}</span></button>`).join("");
+    $("#modBox").hidden=false;$("#modBox").scrollIntoView({block:"nearest"});return}
+  const tr=e.target.closest("[data-trocar]");if(tr){const k=tr.dataset.trocar;enc.op[k]=undefined;document.querySelectorAll(`[data-op="${k}"] .chip`).forEach(b=>b.setAttribute("aria-pressed","false"));mostraModelo(k);return}
+  const pk=e.target.closest(".chip.pcor");if(pk){const g=pk.parentElement,i=+g.dataset.parte;enc.partes[i]=pk.dataset.cor;
+    g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b===pk));enc.cores=enc.partes.filter(Boolean);restricoes();return}
+  const fi=e.target.closest(".fita");if(fi&&fi.dataset.multi){enc.hex=enc.hex||[];const n=fi.dataset.fita,k=enc.cores.indexOf(n);
+    if(k<0){enc.cores.push(n);enc.hex.push(fi.dataset.hex)}else{enc.cores.splice(k,1);enc.hex.splice(k,1)}fi.setAttribute("aria-pressed",k<0);return}
+  if(fi){enc.cores=[fi.dataset.fita];enc.hex=[fi.dataset.hex];document.querySelectorAll(".fita").forEach(b=>b.setAttribute("aria-checked",b===fi));return}
+  const cc=e.target.closest(".chip.cor");if(cc){const n=cc.dataset.cor;
+    if(umaCor()){enc.cores=[n];document.querySelectorAll(".chip.cor").forEach(b=>b.setAttribute("aria-pressed",b===cc));restricoes();return}
+    const k=enc.cores.indexOf(n);if(k<0&&(duasCores()||ateDuas())&&enc.cores.length>=2){toast("No máximo 2 cores. Desmarque uma para trocar.");return}
+    k<0?enc.cores.push(n):enc.cores.splice(k,1);cc.setAttribute("aria-pressed",k<0);restricoes();return}
+  if(e.target.id==="outraBtn"){enc.paleta=null;enc.cores=[];document.querySelectorAll(".pal").forEach(b=>b.setAttribute("aria-pressed","false"));$("#coresBox").hidden=true;e.target.setAttribute("aria-pressed","true");$("#outraBox").hidden=false;$("#outraTxt").focus();return}
+  const ch=e.target.closest("[data-op] .chip");if(ch){const g=ch.parentElement,k=g.dataset.op,o=getCat(enc.cat).opcoes[k],v=ch.dataset.v;
+    if(o.multi&&o.unicoSe&&regraOk(o.unicoSe.regras)){enc.op[k]=(enc.op[k]||[]).includes(v)?[]:[v]}
+    else if(o.multi||(o.multiSe&&o.multiSe.valores.includes(enc.op[o.multiSe.seOp]))){const a=[].concat(enc.op[k]||[]);const i=a.indexOf(v);const mx=maxDe(o);if(i<0&&mx&&a.length>=mx){toast("No máximo "+mx+" miçangas.");return}i<0?a.push(v):a.splice(i,1);enc.op[k]=a}
+    else enc.op[k]=((o.opcional||(o.opcionalSe&&o.opcionalSe.valores.includes(enc.op[o.opcionalSe.seOp])))&&enc.op[k]===v)?undefined:v;
+    const sel=[].concat(enc.op[k]||[]);g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",sel.includes(b.dataset.v)));
+    if(ordNum(o))g.querySelectorAll(".chip").forEach(b=>{const n=sel.indexOf(b.dataset.v);if(n<0)b.removeAttribute("data-n");else b.dataset.n=n+1});
+    if(o.fotos)mostraModelo(k);
+    if(o.micangas)$("#mic"+k).hidden=!sel.includes(o.micangas.quando);
+    if(o.campo){const box=$("#campo"+k);box.hidden=!sel.includes(o.campo.quando);if(!box.hidden&&v===o.campo.quando)$("#campoIn"+k).focus()}
+    restricoes()}
+});
+function drawGaleria(){const g=$("#galeria");if(!g)return;const c=getCat(enc.cat),mk=c.opcoes.findIndex(o=>o.fotos),m=mk>=0?enc.op[mk]:null;
+  const lista=FOTOS.filter(p=>p.cat===c.id&&(!m?!p.soModelo:(!p.modelo||p.modelo===m)));
+  g.innerHTML=lista.length?`<h2 style="margin:40px 0 6px">Trabalhos que já fizemos${m?" · "+esc(m.toLowerCase()):""}</h2><p class="muted" style="margin:0 0 18px">Para você se inspirar. Toque na foto para ver de perto.</p><div class="grid">${lista.map(p=>`<article class="card"><button class="ph" data-open="${p.id}" aria-label="Ver ${esc(p.nome)}"><img src="img/${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy"></button><div class="body"><h3>${esc(p.nome)}</h3></div></article>`).join("")}</div>`:""}
+function mostraModelo(k){const o=getCat(enc.cat).opcoes[k],g=document.querySelector(`[data-op="${k}"]`),v=o.fotos[enc.op[k]]?enc.op[k]:null;
+  g.hidden=!!v;$("#prev"+k).hidden=!v;drawGaleria();if(v){$("#prevImg"+k).innerHTML=fotoModelo(o.fotos[v]||"");$("#prevN"+k).textContent=v}}
+function regraOk(rs){return rs.some(r=>Object.entries(r).every(([k,v])=>v.includes(enc.op[k])))}
+function partesAtual(){const c=getCat(enc.cat);return (c.partesSe||[]).find(p=>regraOk(p.regras))||null}
+function renderPartes(){const box=$("#partesBox");if(!box)return;const pc=enc.paleta!=null?partesAtual():null,key=pc?pc.partes.join("|")+"#"+enc.paleta:"";
+  $("#coresChips").hidden=!!pc;$("#coresH").hidden=!!pc;box.hidden=!pc;
+  if(!pc){if(enc.partesKey){enc.partesKey="";enc.partes=[];enc.cores=[];document.querySelectorAll(".chip.cor").forEach(b=>b.setAttribute("aria-pressed","false"))}return}
+  if(enc.partesKey===key)return;enc.partesKey=key;enc.partes=[];enc.cores=[];
+  const cs=PALETAS[enc.paleta].cores;
+  box.innerHTML=`<p class="hint" style="margin:0 0 10px">${esc(pc.dica)}</p>`+pc.partes.map((p,i)=>`<h3 style="font-size:18px;margin:14px 0 8px">${i+1}. ${esc(p)}</h3><div class="chips" data-parte="${i}">${cs.map(([n,h])=>`<button type="button" class="chip pcor" data-cor="${esc(n)}" aria-pressed="false"><i style="background:${h}"></i>${esc(n)}</button>`).join("")}</div>`).join("")}
+function ateDuas(){const c=getCat(enc.cat);return !!(c.ateDuasSe&&c.ateDuasSe.some(r=>Object.entries(r).every(([k,v])=>v.includes(enc.op[k]))))}
+function duasCores(){const c=getCat(enc.cat);return !!(c.duasCoresSe&&c.duasCoresSe.some(r=>Object.entries(r).every(([k,v])=>v.includes(enc.op[k]))))}
+function umaCor(){const c=getCat(enc.cat);return !!(c.corUnica||(c.umaCorSe&&c.umaCorSe.some(r=>Object.entries(r).every(([k,v])=>v.includes(enc.op[k])))))}
+function avisoCor(){const h=$("#coresH");if(!h)return;const u=umaCor();const d2=duasCores(),a2=ateDuas();h.textContent=u?"Escolha apenas uma cor.":d2?"Escolha 2 cores.":a2?"Escolha 1 ou 2 cores.":"Pode escolher uma ou mais.";
+  if((d2||a2)&&enc.cores&&enc.cores.length>2){enc.cores=enc.cores.slice(0,2);document.querySelectorAll(".chip.cor").forEach(b=>b.setAttribute("aria-pressed",enc.cores.includes(b.dataset.cor)))}
+  if(u&&enc.cores&&enc.cores.length>1){enc.cores=enc.cores.slice(0,1);document.querySelectorAll(".chip.cor").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cor===enc.cores[0]))}}
+function semCoresAgora(){const c=getCat(enc.cat),x=c.semCoresSe;return !!(x&&[].concat(x).some(r=>enc.op[r.op]===r.valor))}
+function escolherPaleta(i,rolar){enc.paleta=i;enc.cores=[];enc.partes=[];enc.partesKey="";$("#outraBox").hidden=true;$("#outraBtn").setAttribute("aria-pressed","false");
+  document.querySelectorAll(".pal").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pal===i));
+  const p=PALETAS[i];const cu=getCat(enc.cat).corUnica;$("#coresT").textContent=p.oculta?"Escolha as cores":cu?cu+" · paleta "+p.nome:"Cores da paleta "+p.nome;
+  $("#coresChips").innerHTML=p.cores.map(([n,h])=>`<button type="button" class="chip cor" data-cor="${esc(n)}" aria-pressed="false"><i style="background:${h}"></i>${esc(n)}</button>`).join("");
+  $("#coresBox").hidden=false;if(rolar)$("#coresBox").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});restricoes()}
+function cfgT(o){const p=o.porTamanho;return p?p[enc.op[p.op]]||null:null}
+function listaN(c){return c.contas.slice(0,-1).join(", ")+" ou "+c.contas[c.contas.length-1]}
+function ordNum(o){return !!(o.ordemNum||(o.multiSe&&o.multiSe.valores.includes(enc.op[o.multiSe.seOp])))}
+function maxDe(o){const c=cfgT(o);if(c)return c.max;const m=o.maxSe;return m&&(m.op==null||enc.op[m.op]===m.valor)?m.max:0}
+function msOk(o){return [].concat(o.mostrarSe).some(m=>m.valores.includes(enc.op[m.seOp]))}
+function esperas(){const c=getCat(enc.cat);if(!c.passos)return;const tem=k=>[].concat(enc.op[k]||[]).length>0;
+  const app=k=>{const o=c.opcoes[k];return !((o.mostrarSe&&!msOk(o))||(o.escondeSe&&[].concat(o.escondeSe).some(e=>e.valores.includes(enc.op[e.seOp]))))};
+  const vis=k=>app(k);
+  c.opcoes.forEach((o,k)=>{if(!o.esperar)return;const g=document.querySelector(`[data-op="${k}"]`);
+    const bl=o.esperar.some(j=>app(j)&&!tem(j));g.parentElement.hidden=!app(k)||bl});
+  const pb=$("#palBlock");if(pb&&c.coresEsperam){const bl=c.coresEsperam.some(j=>vis(j)&&!tem(j));if(bl){pb.hidden=true;$("#coresBox").hidden=true}else if(!semCoresAgora()){pb.hidden=false;if(enc.paleta!=null)$("#coresBox").hidden=false}}}
+function limites(){const c=getCat(enc.cat);c.opcoes.forEach((o,k)=>{if(o.multiSe&&!o.multiSe.valores.includes(enc.op[o.multiSe.seOp])&&Array.isArray(enc.op[k])){enc.op[k]=enc.op[k][0];document.querySelectorAll(`[data-op="${k}"] .chip`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===enc.op[k]))}
+  if(!o.maxSe&&!o.porTamanho)return;const mx=maxDe(o),g=document.querySelector(`[data-op="${k}"]`),h=$("#ajuda"+k);
+  let a=[].concat(enc.op[k]||[]);if(mx&&a.length>mx){a=a.slice(0,mx);enc.op[k]=a;g.querySelectorAll(".chip").forEach(b=>{const n=a.indexOf(b.dataset.v);b.setAttribute("aria-pressed",n>=0);if(n<0)b.removeAttribute("data-n");else b.dataset.n=n+1})}
+  if(h){const cf=cfgT(o);let t=mx&&o.ajudaMax?o.ajudaMax:o.ajuda;if(o.porTamanho&&!cf&&!enc.op[o.porTamanho.op])t+=" Escolha o tamanho primeiro.";else if(cf){t+=" Escolha "+listaN(cf)+" miçangas. ("+a.length+" de "+cf.max+")";if(a.length){const r=cf.contas.includes(a.length)?(a.length===1?" Sua miçanga vai se repetir aproximadamente "+cf.max+" vezes.":a.length===cf.max?" Cada miçanga vai aparecer aproximadamente 1 vez.":" Cada miçanga vai se repetir aproximadamente "+(cf.max/a.length)+" vezes."):" Escolha "+listaN(cf)+" miçangas para continuar.";t+=r}}else if(mx)t+=" ("+a.length+" de "+mx+")";h.textContent=t}})}
+function restricoes(){renderPartes();avisoCor();limites();{const pb=$("#palBlock"),sc=semCoresAgora();if(pb){const pu=getCat(enc.cat).paletaUnica;pb.hidden=sc||!!pu;if(pu&&!sc&&enc.paleta==null){escolherPaleta(PALETAS.length-1);return}if(sc){$("#coresBox").hidden=true;enc.paleta=null;enc.cores=[];document.querySelectorAll(".pal").forEach(b=>b.setAttribute("aria-pressed","false"))}}}getCat(enc.cat).opcoes.forEach((o,k)=>{
+  const d=o.depende;if(d){const ks=d.ops||[d.op],lista=d.itens[ks.map(x=>enc.op[x]).join("|")]||d.itens[enc.op[ks[0]]]||o.itens,g=document.querySelector(`[data-op="${k}"]`);
+    if(g.dataset.lista!==lista.join("|")){g.dataset.lista=lista.join("|");if(!lista.includes(enc.op[k]))enc.op[k]=undefined;
+      const h=$("#ajuda"+k);if(h)h.hidden=lista.length>0;
+      g.innerHTML=lista.map(it=>o.bolinhas?`<button type="button" class="chip bola" data-v="${esc(it)}" aria-pressed="${enc.op[k]===it}"><i style="background:${o.bolinhas[it]||"#ddd"}"></i><span>${esc(it)}</span></button>`:`<button type="button" class="chip" data-v="${esc(it)}" aria-pressed="${enc.op[k]===it}">${esc(it)}</button>`).join("")}}
+  const m=o.mostrarSe;if(m){const g=document.querySelector(`[data-op="${k}"]`),vis=msOk(o);g.parentElement.hidden=!vis;
+    if(!vis&&enc.op[k]!==undefined){enc.op[k]=undefined;g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"));if(o.fotos)mostraModelo(k)}}
+  const es=o.escondeSe;if(es){const g=document.querySelector(`[data-op="${k}"]`),hid=[].concat(es).some(e=>e.valores.includes(enc.op[e.seOp]));g.parentElement.hidden=hid;
+    if(hid&&enc.op[k]!==undefined){enc.op[k]=undefined;g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"))}}
+  const un=o.unicoSe;if(un){const on=regraOk(un.regras),h=$("#ajuda"+k);if(h)h.textContent=on?un.ajuda:o.ajuda;
+    if(on&&Array.isArray(enc.op[k])&&enc.op[k].length>1){enc.op[k]=enc.op[k].slice(0,1);document.querySelectorAll(`[data-op="${k}"] .chip`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===enc.op[k][0]))}}
+  const sc=o.semCores;if(sc){const g=document.querySelector(`[data-op="${k}"]`),bl=(enc.cores||[]).some(x=>sc.cores.includes(x)),h=$("#ajuda"+k);g.hidden=bl;if(h)h.textContent=bl?sc.aviso:o.ajuda;
+    if(bl&&enc.op[k]!==undefined){enc.op[k]=undefined;g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"))}}
+  if(o.notaFim){const p=$("#notaFim"+k),n=o.notaFim.find(x=>regraOk(x.regras));if(p){p.hidden=!n;if(n){p.innerHTML="<strong>Atenção:</strong> ";p.append(n.texto)}}}
+  if(o.notaSe){const p=$("#notaSe"+k),n=o.notaSe.find(x=>regraOk(x.regras));if(p){p.hidden=!n;if(n){p.innerHTML="<strong>Atenção:</strong> ";p.append(n.texto.replace(/^Atenção:\s*/,""))}}}
+  const nt=o.notas;if(nt){const p=$("#nota"+k),cor=enc.op[nt.seOp]===nt.valor&&nt.cores[enc.op[k]];p.hidden=!cor;if(cor)p.textContent="Só temos na cor "+cor+"."}
+  const r=o.restringe;if(!r)return;
+  const on=enc.op[r.seOp]===r.valor,g=document.querySelector(`[data-op="${k}"]`);
+  g.querySelectorAll(".chip").forEach(b=>b.hidden=on&&!r.permitidos.includes(b.dataset.v));
+  if(on&&enc.op[k]&&!r.permitidos.includes(enc.op[k])){enc.op[k]=undefined;g.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed","false"))}
+  const h=$("#ajuda"+k);if(h)h.textContent=on?r.aviso:o.ajuda});esperas()}
+document.addEventListener("submit",e=>{if(e.target.id!=="encF")return;e.preventDefault();
+  const c=getCat(enc.cat);const outra=c.semCores||c.livre||c.fitas||c.modelos||$("#outraBox").hidden?"":$("#outraTxt").value.trim();
+  const falta=[];const pronta=semCoresAgora();if(c.semCores||pronta){}else if(c.livre){c.livre.forEach((f,i)=>{if(!$("#livre"+i).value.trim())falta.push(f.nome.toLowerCase())});if(c.coresLivres&&!enc.cores.length)falta.push("as cores")}else if(c.modelos){if(!enc.modelo)falta.push("o modelo");else if(!enc.cores.length)falta.push("a cor")}else if(c.fitas){if(!enc.cores.length)falta.push(c.corUnica.toLowerCase())}else if(enc.paleta==null&&!outra)falta.push("a paleta");else if(enc.paleta!=null&&partesAtual()){partesAtual().partes.forEach((p,i)=>{if(!(enc.partes||[])[i])falta.push(p.toLowerCase())})}else if(enc.paleta!=null&&duasCores()&&enc.cores.length!==2)falta.push("2 cores (faltam "+(2-enc.cores.length)+")");else if(enc.paleta!=null&&!enc.cores.length)falta.push(c.corUnica?c.corUnica.toLowerCase():"as cores");c.opcoes.forEach((o,k)=>{if(o.porTamanho&&cfgT(o)){const cf=cfgT(o),n=[].concat(enc.op[k]||[]).length;if(n&&!cf.contas.includes(n))falta.push(o.nome.toLowerCase()+" (escolha "+listaN(cf)+" miçangas, agora são "+n+")")}if(o.campo&&o.campo.obrig&&[].concat(enc.op[k]||[]).includes(o.campo.quando)&&!(o.mostrarSe&&!msOk(o))&&!$("#campoIn"+k).value.trim())falta.push(o.campo.label.replace("?","").toLowerCase());if(!(o.opcional||(o.opcionalSe&&o.opcionalSe.valores.includes(enc.op[o.opcionalSe.seOp])))&&![].concat(enc.op[k]||[]).length&&!(o.mostrarSe&&!msOk(o)))falta.push(o.nome.toLowerCase());
+    if(o.micangas&&[].concat(enc.op[k]||[]).includes(o.micangas.quando)){const tot=Object.values(enc.mic).reduce((a,b)=>a+b,0);
+      if(tot<1)falta.push("pelo menos 1 miçanga (ou desmarque Miçangas)");
+      else if(enc.mic.Letra>0&&$("#micLetra").value.trim().length!==enc.mic.Letra)falta.push(enc.mic.Letra===1?"a letra da miçanga":"as "+enc.mic.Letra+" letras das miçangas")}});
+  if(falta.length){$("#eErr").textContent="Falta escolher: "+falta.join(", ")+".";return}
+  $("#eErr").textContent="";
+  sacola.push({tipo:"enc",cat:c.id,livre:!!c.livre,semCores:!!c.semCores,corPronta:pronta?(()=>{const k=c.opcoes.findIndex(o=>o.notas);return k>=0?c.opcoes[k].notas.cores[enc.op[k]]||"":""})():"",img:(()=>{for(const [k,o] of c.opcoes.entries()){const v=[].concat(enc.op[k]||[])[0];if(o.imagens&&v)return o.imagens[v]}return c.capa})(),paleta:enc.paleta!=null?PALETAS[enc.paleta].nome:null,rotulo:c.corUnica||"",cores:[...enc.cores],partesTxt:(enc.paleta!=null&&partesAtual())?partesAtual().partes.map((p,i)=>p+": "+enc.partes[i]):null,hex:c.fitas||c.modelos||c.coresLivres?[...enc.hex]:null,modelo:c.modelos?enc.modelo:null,outra,op:c.livre?[...c.livre.map((f,i)=>f.nome+": "+$("#livre"+i).value.trim()),...(c.coresLivres?["Cores: "+enc.cores.join(", ")]:[])]:c.opcoes.map((o,k)=>[o,k]).sort((x,y)=>(x[0].ordem??x[1])-(y[0].ordem??y[1])).map(([o,k])=>{const sel=[].concat(enc.op[k]||[]);if(!sel.length)return null;
+    const txt=sel.map(v=>{if(o.micangas&&v===o.micangas.quando)return o.direto?micTxt(o.micangas):v+" ("+micTxt(o.micangas)+")";const t=o.campo&&v===o.campo.quando?$("#campoIn"+k).value.trim():"";return t?v+" ("+t+")":v});return o.nome+(ordNum(o)?" (nesta ordem)":"")+": "+(ordNum(o)?txt.map((x,i)=>(i+1)+"º "+x):txt).join(", ")+(cfgT(o)?(n=>{const cf=cfgT(o);return !cf.contas.includes(n)?"":n===1?" (repetida aproximadamente "+cf.max+" vezes)":n===cf.max?" (uma vez cada)":" (cada uma repetida aproximadamente "+(cf.max/n)+" vezes)"})(txt.length):"")}).filter(Boolean),q:qtd($("#eQtd")),obs:$("#eObs").value.trim()});
+  salvar();drawBag();toast("Encomenda na sacolinha!");abrir("#bOv");
+});
+
+/* sacolinha */
+let sacola=[];try{sacola=JSON.parse(localStorage.getItem("mbb-sacola2")||"[]").filter(i=>i.tipo==="enc"&&getCat(i.cat)&&(i.paleta===null||typeof i.paleta==="string"))}catch(err){}
+const salvar=()=>{try{localStorage.setItem("mbb-sacola2",JSON.stringify(sacola))}catch(err){}};
+const pal2=i=>i.paleta==="Cores"?"":"Paleta "+i.paleta+" · ";
+const corTxt=i=>i.partesTxt?pal2(i)+i.partesTxt.join(" · "):i.corPronta?"Cor: "+i.corPronta+" (pronta no ateliê)":i.semCores||i.livre?"":i.modelo?"Modelo: "+i.modelo+" · Cor: "+i.cores.join(", "):i.hex?i.rotulo+": "+i.cores.join(", "):i.paleta?(i.paleta==="Cores"?"Cores: ":i.rotulo?"Paleta "+i.paleta+" · "+i.rotulo+": ":"Paleta "+i.paleta+": ")+i.cores.join(", "):i.outra?"Cores: "+i.outra:"";
+function drawBag(){
+  const n=sacola.reduce((a,i)=>a+i.q,0);$("#bagN").textContent=n;$("#bagN").classList.toggle("on",n>0);
+  if(!sacola.length){$("#bList").innerHTML=`<div class="empty" style="margin-top:16px"><h3>Sacolinha vazia</h3><p>Monte sua encomenda pelo catálogo.</p><a class="btn" href="#catalogo">Ver catálogo</a></div>`;$("#bFoot").innerHTML="";return}
+  $("#bList").innerHTML=sacola.map((i,k)=>{
+    const c=getCat(i.cat);return `<div class="item"><div class="ic">${i.semCores?`<img src="img/${esc(i.img||"")}" alt="" style="width:60px;height:60px;border-radius:14px;object-fit:cover">`:i.livre&&!i.hex?"✎":i.hex?i.hex.slice(0,4).map(h=>`<i style="background:${esc(h)};width:34px;height:34px"></i>`).join(""):i.paleta?bolhas(i.cores.slice(0,4)):"✎"}</div><div><strong>${esc(c.nome)}</strong><small>${esc([corTxt(i),...i.op].filter(Boolean).join(" · "))} · ${i.q}×</small></div><button data-rm="${k}">Remover</button></div>`}).join("");
+  $("#bFoot").innerHTML=`<div style="margin-top:16px"><label for="bNome">Seu nome</label><input class="field" id="bNome" autocomplete="name" placeholder="Como podemos te chamar?"></div>
+   <p class="hint" style="margin-top:10px">Valores e prazos são confirmados pela MariBela na resposta.</p>
+   <div class="acts"><button class="btn" id="bEnviar">Enviar pedido</button><button class="btn alt" id="bLimpar">Esvaziar</button></div>`;
+}
+$("#bagBtn").onclick=()=>{drawBag();abrir("#bOv")};
+$("#bOv").addEventListener("click",e=>{
+  const r=e.target.closest("[data-rm]");if(r){sacola.splice(+r.dataset.rm,1);salvar();drawBag();return}
+  if(e.target.closest("a[href='#catalogo']"))fechar($("#bOv"));
+  if(e.target.id==="bLimpar"){sacola=[];salvar();drawBag()}
+  if(e.target.id==="bEnviar"){
+    const en=sacola.map(i=>`• ${i.q}x ${getCat(i.cat).nome}${(getCat(i.cat).opcoesAntes?(()=>{const c=getCat(i.cat),dep=c.opcoes.filter(o=>o.depois).map(o=>o.nome+": ");const a=i.op.filter(x=>!dep.some(d=>x.startsWith(d))),z=i.op.filter(x=>dep.some(d=>x.startsWith(d)));return [...a,corTxt(i),...z]})():[corTxt(i),...i.op]).filter(Boolean).map(x=>"\n   "+x).join("")}${i.obs?"\n   Obs.: "+i.obs:""}`);
+    const nome=$("#bNome").value.trim();
+    const t=["Olá, MariBela Bijus e Artesanatos! 💖 Quero fazer uma encomenda:","",...en];
+    t.push("","Pode me passar o valor e o prazo?");if(nome)t.push("Meu nome: "+nome);
+    mensagem(t.join("\n"))}
+});
+
+/* mensagem final */
+const temZap=/^\d{10,15}$/.test(WHATSAPP);
+const zapHref=()=>{const a=$("#mZap");if(a)a.href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent($("#mTxt").value)};
+function mensagem(txt){
+  fechar($("#bOv"));$("#mTxt").value=txt;
+  $("#mHint").textContent=temZap?"Confira a mensagem e toque em Abrir WhatsApp. Pode editar o texto se quiser.":"Copie a mensagem e envie para a MariBela pelo WhatsApp ou Instagram.";
+  $("#mActs").innerHTML=(temZap?`<a class="btn" id="mZap" target="_blank" rel="noopener" href="#">Abrir WhatsApp</a>`:"")+`<button class="btn ${temZap?"alt":""}" id="mCopy">Copiar mensagem</button>`;
+  abrir("#mOv");zapHref();
+}
+$("#mTxt").addEventListener("input",zapHref);
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.letras){const t=e.target;t.value=t.value.replace(/[^A-Za-zÀ-ÿ]/g,"").toUpperCase().slice(0,+t.maxLength||1)}if(e.target.id==="micLetra"){const t=e.target,n=enc.mic.Letra||0;t.value=t.value.replace(/[^A-Za-zÀ-ÿ]/g,"").slice(0,n)}if(e.target.closest("#encF")&&$("#eErr"))$("#eErr").textContent=""});
+$("#mOv").addEventListener("click",async e=>{if(e.target.id!=="mCopy")return;
+  try{await navigator.clipboard.writeText($("#mTxt").value);toast("Mensagem copiada!")}catch(err){$("#mTxt").select();toast("Selecione e copie o texto")}});
+
+drawBag();route();
+}
+</script>
+</body>
+</html>
