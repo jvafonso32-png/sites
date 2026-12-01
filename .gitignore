@@ -1,0 +1,9 @@
+workspace/chrome_wpp_profile/
+.netlify/
+.wrangler/
+logs/
+firebase-debug.log
+__pycache__/
+*.pyc
+node_modules/
+*.log

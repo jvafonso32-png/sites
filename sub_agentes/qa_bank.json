@@ -1,0 +1,56 @@
+{
+  "candidate": {
+    "first_name": "Joao Victor",
+    "last_name": "Afonso Pessoa",
+    "full_name": "Joao Victor Afonso Pessoa",
+    "email": "jvafonso32@gmail.com",
+    "phone_e164": "+55 31 99868 2013",
+    "phone_digits": "5531998682013",
+    "phone_local": "31998682013",
+    "country": "Brazil",
+    "city_state": "Belo Horizonte, Minas Gerais",
+    "location_full": "Lagoa Santa / Belo Horizonte, Minas Gerais, Brazil",
+    "timezone": "America/Sao_Paulo (BRT / UTC-3)",
+    "linkedin": "https://www.linkedin.com/in/joao-victor-afonso-pessoa-343969341/",
+    "github": "https://github.com/jvafonso32-png",
+    "upwork": "https://www.upwork.com/freelancers/~013c04b537aaa6acf5",
+    "resume_en_filename": "Resume_Joao_Victor_Afonso_Pessoa_EN.pdf",
+    "resume_en_workspace": "D:\\agentes\\workspace\\Resume_Joao_Victor_Afonso_Pessoa_EN.pdf"
+  },
+  "compliance": {
+    "forbidden_terms": ["WEEDVERSO", "Weedverso", "weedverso"],
+    "official_project_name_pt": "ELT - Assessor de Finanças",
+    "official_project_name_en": "ELT - Finance Advisor",
+    "allowed_modalities": ["Freelance", "Contractor", "B2B", "PJ", "Hourly", "Part-time", "Task-based", "AI Training"],
+    "forbidden_modalities": ["CLT", "Full-time onsite", "Full-time hybrid", "Presencial"]
+  },
+  "standard_answers_en": {
+    "years_total_experience": "3",
+    "years_python": "3",
+    "years_javascript": "3",
+    "years_typescript": "2",
+    "years_react": "2",
+    "years_nodejs": "2",
+    "years_sql": "3",
+    "years_automation_rpa": "3",
+    "years_ai_llm": "2",
+    "english_level": "Fluent / C1 (Professional working)",
+    "portuguese_level": "Native or bilingual",
+    "work_authorization_brazil": "Yes",
+    "require_sponsorship": "No",
+    "notice_period_days": "1",
+    "hours_per_week_available": "25",
+    "hourly_rate_usd_standard": "35",
+    "hourly_rate_usd_senior": "50",
+    "output_based_compensation_ok": "Yes",
+    "sign_24h_start_48h": "Yes",
+    "portfolio_evidence": "https://github.com/jvafonso32-png (GitHub repositories: Python APIs, Playwright RPA, React/Vite apps) | LinkedIn: https://www.linkedin.com/in/joao-victor-afonso-pessoa-343969341/",
+    "teaching_mentoring_experience": "Mentored peers on Python automation, Playwright scripting, and REST API integrations, and authored internal technical documentation and onboarding guides."
+  },
+  "standard_answers_pt": {
+    "pretensao_pj_mensal_brl": "8000",
+    "pretensao_horista_brl": "100",
+    "disponibilidade_inicio": "Imediata (PJ / Freelance)",
+    "modalidade": "100% Remoto (PJ / Freelance / Prestação de Serviços)"
+  }
+}
